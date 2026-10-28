@@ -1,0 +1,7 @@
+/* Catppuccin Mocha userContent styling for about:blank and internal newtab */
+@-moz-document url("about:blank"), url("about:newtab"), url("about:home") {
+    html, body {
+        background-color: #1e1e2e !important;
+        color: #cdd6f4 !important;
+    }
+}

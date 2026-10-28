@@ -1,0 +1,8 @@
+
+/* Hide horizontal tab bar */
+#TabsToolbar {
+    visibility: collapse !important;
+}
+#titlebar {
+    margin-bottom: 0 !important;
+}

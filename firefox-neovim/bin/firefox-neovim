@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# Firefox Neovim Environment Launcher (Omarchy-integrated)
+# ==============================================================================
+set -e
+
+export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:/usr/local/bin:/usr/bin:$PATH"
+
+if [ -n "$FIREFOX_NEOVIM_DIR" ] && [ -d "$FIREFOX_NEOVIM_DIR" ]; then
+    REPO_DIR="$FIREFOX_NEOVIM_DIR"
+elif [ -d "$HOME/.local/share/firefox-neovim/extension" ]; then
+    REPO_DIR="$HOME/.local/share/firefox-neovim"
+else
+    # Fallback to repo directory relative to launcher
+    LAUNCHER_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+    REPO_DIR="$(cd "$LAUNCHER_DIR/.." 2>/dev/null && pwd)"
+fi
+PROFILE_DIR="$HOME/.mozilla/firefox/neovim-profile"
+
+# 1. Check if an instance is already running
+if pgrep -f "firefox.*neovim-profile" >/dev/null 2>&1; then
+    if command -v omarchy-hyprland-focus-app >/dev/null 2>&1; then
+        omarchy-hyprland-focus-app "firefox" || true
+    elif command -v hyprctl >/dev/null 2>&1; then
+        ADDR=$(hyprctl clients -j | jq -r '.[] | select(.class | test("firefox"; "i")) | .address' | head -n1)
+        if [[ -n "$ADDR" ]]; then
+            hyprctl dispatch "hl.dsp.focus({ window = \"address:$ADDR\" })" >/dev/null 2>&1 || \
+            hyprctl dispatch focuswindow "address:$ADDR" >/dev/null 2>&1
+        fi
+    fi
+    exit 0
+fi
+
+# 2. Clean up any stale locks if not running
+rm -f "$PROFILE_DIR"/parent.lock "$PROFILE_DIR"/.*lock 2>/dev/null || true
+
+# 3. Build arguments for web-ext
+WEB_EXT_ARGS=(
+    run
+    --source-dir "$REPO_DIR/extension"
+    --firefox-profile "$PROFILE_DIR"
+    --keep-profile-changes
+    --no-input
+)
+
+URL_ARGS=()
+for arg in "$@"; do
+    if [[ "$arg" =~ ^https?:// ]] || [[ "$arg" =~ ^about: ]] || [[ "$arg" =~ ^file:// ]]; then
+        URL_ARGS+=(--start-url "$arg")
+    else
+        WEB_EXT_ARGS+=("$arg")
+    fi
+done
+
+if [[ ${#URL_ARGS[@]} -eq 0 ]]; then
+    URL_ARGS=(--start-url "about:newtab")
+fi
+
+if command -v web-ext >/dev/null 2>&1; then
+
+
+    exec web-ext "${WEB_EXT_ARGS[@]}" "${URL_ARGS[@]}"
+elif command -v npx >/dev/null 2>&1; then
+    exec npx --yes web-ext "${WEB_EXT_ARGS[@]}" "${URL_ARGS[@]}"
+else
+    # Fallback to direct Firefox profile launch
+    START_URLS=()
+    for arg in "${URL_ARGS[@]}"; do
+        if [[ "$arg" != "--start-url" ]]; then
+            START_URLS+=("$arg")
+        fi
+    done
+    exec firefox --new-instance --profile "$PROFILE_DIR" "${START_URLS[@]}"
+fi
+

@@ -1,0 +1,10 @@
+{
+  "tabs.create": "POSSIBLE (instant, returns Tab object with id, index, windowId)",
+  "tabs.query": "POSSIBLE (queries by active, windowId, pinned, hidden, title, url)",
+  "tabs.remove": "POSSIBLE (closes single or array of tabIds)",
+  "tabs.duplicate": "POSSIBLE (preserves history and duplicate tab state)",
+  "tabs.move": "POSSIBLE (moves tab index or moves across windows)",
+  "tabs.hide": "POSSIBLE WITH tabHide PERMISSION (hides tab from native tab strip, still in memory)",
+  "tabs.group": "POSSIBLE (Firefox 155 supports tabGroups API)",
+  "containers": "POSSIBLE via contextualIdentities API (Firefox exclusive, isolated cookies/storage)"
+}

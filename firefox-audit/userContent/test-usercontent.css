@@ -1,0 +1,23 @@
+
+/* Test userContent on about:blank */
+@-moz-document url("about:blank") {
+    html, body {
+        background-color: #1e1e2e !important;
+        color: #cdd6f4 !important;
+    }
+}
+
+/* Test userContent on about:preferences */
+@-moz-document url-prefix("about:preferences") {
+    :root, body, #categories {
+        background-color: #11111b !important;
+        color: #89b4fa !important;
+    }
+}
+
+/* Test userContent on about:addons */
+@-moz-document url-prefix("about:addons") {
+    :root, body {
+        background-color: #181825 !important;
+    }
+}

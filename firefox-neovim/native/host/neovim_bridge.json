@@ -1,0 +1,7 @@
+{
+  "name": "neovim_bridge",
+  "description": "Native Messaging Host for Firefox Neovim Environment",
+  "path": "/home/test/Work/firefox-neovim/native/host/bridge.py",
+  "type": "stdio",
+  "allowed_extensions": ["firefox-neovim@local"]
+}
