@@ -1,0 +1,1410 @@
+{
+  "manifest": {
+    "file": "url_overrides.json",
+    "permissions": [],
+    "functions": [],
+    "events": [],
+    "types": [],
+    "description": ""
+  },
+  "activityLog": {
+    "file": "activity_log.json",
+    "permissions": [
+      "activityLog"
+    ],
+    "functions": [],
+    "events": [
+      "onExtensionActivity"
+    ],
+    "types": [],
+    "description": "Monitor extension activity"
+  },
+  "alarms": {
+    "file": "alarms.json",
+    "permissions": [
+      "alarms"
+    ],
+    "functions": [
+      "create",
+      "get",
+      "getAll",
+      "clear",
+      "clearAll"
+    ],
+    "events": [
+      "onAlarm"
+    ],
+    "types": [
+      "Alarm"
+    ],
+    "description": ""
+  },
+  "action": {
+    "file": "browser_action.json",
+    "permissions": [
+      "manifest:action",
+      "manifest:browser_action"
+    ],
+    "functions": [
+      "setTitle",
+      "getTitle",
+      "getUserSettings",
+      "setIcon",
+      "setPopup",
+      "getPopup",
+      "setBadgeText",
+      "getBadgeText",
+      "setBadgeBackgroundColor",
+      "getBadgeBackgroundColor",
+      "setBadgeTextColor",
+      "getBadgeTextColor",
+      "enable",
+      "disable",
+      "isEnabled",
+      "openPopup"
+    ],
+    "events": [
+      "onClicked",
+      "onUserSettingsChanged"
+    ],
+    "types": [
+      "Details",
+      "ColorArray",
+      "ImageDataType",
+      "ColorValue",
+      "OnClickData"
+    ],
+    "description": "Use browser actions to put icons in the main browser toolbar, to the right of the address bar. In addition to its icon, a browser action can also have a tooltip, a badge, and a popup."
+  },
+  "browserAction": {
+    "file": "browser_action.json",
+    "permissions": [
+      "manifest:action",
+      "manifest:browser_action"
+    ],
+    "functions": [],
+    "events": [],
+    "types": [],
+    "description": ""
+  },
+  "browserSettings": {
+    "file": "browser_settings.json",
+    "permissions": [
+      "browserSettings"
+    ],
+    "functions": [],
+    "events": [],
+    "types": [
+      "ImageAnimationBehavior",
+      "ContextMenuMouseEvent",
+      "ColorManagementMode"
+    ],
+    "description": "Use the <code>browser.browserSettings</code> API to control global settings of the browser."
+  },
+  "browserSettings.colorManagement": {
+    "file": "browser_settings.json",
+    "permissions": [
+      "browserSettings"
+    ],
+    "functions": [],
+    "events": [],
+    "types": [],
+    "description": "Use the <code>browserSettings.colorManagement</code> API to query and set items related to color management."
+  },
+  "browsingData": {
+    "file": "browsing_data.json",
+    "permissions": [
+      "browsingData"
+    ],
+    "functions": [
+      "settings",
+      "remove",
+      "removeAppcache",
+      "removeCache",
+      "removeCookies",
+      "removeDownloads",
+      "removeFileSystems",
+      "removeFormData",
+      "removeHistory",
+      "removeIndexedDB",
+      "removeLocalStorage",
+      "removePluginData",
+      "removePasswords",
+      "removeWebSQL"
+    ],
+    "events": [],
+    "types": [
+      "RemovalOptions",
+      "DataTypeSet"
+    ],
+    "description": "Use the <code>chrome.browsingData</code> API to remove browsing data from a user's local profile."
+  },
+  "captivePortal": {
+    "file": "captive_portal.json",
+    "permissions": [
+      "captivePortal"
+    ],
+    "functions": [
+      "getState",
+      "getLastChecked"
+    ],
+    "events": [
+      "onStateChanged",
+      "onConnectivityAvailable"
+    ],
+    "types": [],
+    "description": "This API provides the ability detect the captive portal state of the users connection."
+  },
+  "clipboard": {
+    "file": "clipboard.json",
+    "permissions": [
+      "clipboardWrite"
+    ],
+    "functions": [
+      "setImageData"
+    ],
+    "events": [],
+    "types": [],
+    "description": "Offers the ability to write to the clipboard. Reading is not supported because the clipboard can already be read through the standard web platform APIs."
+  },
+  "contentScripts": {
+    "file": "content_scripts.json",
+    "permissions": [],
+    "functions": [
+      "register"
+    ],
+    "events": [],
+    "types": [
+      "RegisteredContentScriptOptions",
+      "RegisteredContentScript"
+    ],
+    "description": ""
+  },
+  "contextualIdentities": {
+    "file": "contextual_identities.json",
+    "permissions": [
+      "contextualIdentities"
+    ],
+    "functions": [
+      "get",
+      "query",
+      "getSupportedColors",
+      "getSupportedIcons",
+      "create",
+      "update",
+      "move",
+      "remove",
+      "setSiteAssociation",
+      "removeSiteAssociation",
+      "getSiteAssociation",
+      "querySiteAssociations"
+    ],
+    "events": [
+      "onUpdated",
+      "onCreated",
+      "onRemoved",
+      "onSiteAssociationChanged"
+    ],
+    "types": [
+      "ContextualIdentity",
+      "SiteAssociation"
+    ],
+    "description": "Use the <code>browser.contextualIdentities</code> API to query and modify contextual identity, also called as containers."
+  },
+  "cookies": {
+    "file": "cookies.json",
+    "permissions": [
+      "cookies"
+    ],
+    "functions": [
+      "get",
+      "getAll",
+      "set",
+      "remove",
+      "getAllCookieStores"
+    ],
+    "events": [
+      "onChanged"
+    ],
+    "types": [
+      "SameSiteStatus",
+      "PartitionKey",
+      "Cookie",
+      "CookieStore",
+      "OnChangedCause"
+    ],
+    "description": "Use the <code>browser.cookies</code> API to query and modify cookies, and to be notified when they change."
+  },
+  "declarativeNetRequest": {
+    "file": "declarative_net_request.json",
+    "permissions": [
+      "declarativeNetRequest",
+      "declarativeNetRequestWithHostAccess"
+    ],
+    "functions": [
+      "updateDynamicRules",
+      "updateSessionRules",
+      "getEnabledRulesets",
+      "updateEnabledRulesets",
+      "updateStaticRules",
+      "getAvailableStaticRuleCount",
+      "getDisabledRuleIds",
+      "getDynamicRules",
+      "getSessionRules",
+      "isRegexSupported",
+      "testMatchOutcome"
+    ],
+    "events": [],
+    "types": [
+      "ResourceType",
+      "UnsupportedRegexReason",
+      "MatchedRule",
+      "URLTransform",
+      "Rule",
+      "GetRulesFilter"
+    ],
+    "description": "Use the declarativeNetRequest API to block or modify network requests by specifying declarative rules."
+  },
+  "dns": {
+    "file": "dns.json",
+    "permissions": [
+      "dns"
+    ],
+    "functions": [
+      "resolve"
+    ],
+    "events": [],
+    "types": [
+      "DNSRecord",
+      "ResolveFlags"
+    ],
+    "description": "Asynchronous DNS API"
+  },
+  "downloads": {
+    "file": "downloads.json",
+    "permissions": [
+      "downloads"
+    ],
+    "functions": [
+      "download",
+      "search",
+      "pause",
+      "resume",
+      "cancel",
+      "getFileIcon",
+      "open",
+      "show",
+      "showDefaultFolder",
+      "erase",
+      "removeFile",
+      "acceptDanger",
+      "drag",
+      "setShelfEnabled"
+    ],
+    "events": [
+      "onCreated",
+      "onErased",
+      "onChanged"
+    ],
+    "types": [
+      "FilenameConflictAction",
+      "InterruptReason",
+      "DangerType",
+      "State",
+      "DownloadItem",
+      "StringDelta",
+      "DoubleDelta",
+      "BooleanDelta",
+      "DownloadTime",
+      "DownloadQuery"
+    ],
+    "description": ""
+  },
+  "events": {
+    "file": "events.json",
+    "permissions": [],
+    "functions": [],
+    "events": [],
+    "types": [
+      "Rule",
+      "Event",
+      "UrlFilter"
+    ],
+    "description": "The <code>chrome.events</code> namespace contains common types used by APIs dispatching events to notify you when something interesting happens."
+  },
+  "experiments": {
+    "file": "experiments.json",
+    "permissions": [],
+    "functions": [],
+    "events": [],
+    "types": [
+      "ExperimentAPI",
+      "ExperimentURL",
+      "APIPaths",
+      "APIPath",
+      "APIEvents",
+      "APIEvent",
+      "APIParentScope",
+      "APIChildScope"
+    ],
+    "description": ""
+  },
+  "extension": {
+    "file": "extension.json",
+    "permissions": [],
+    "functions": [
+      "getURL",
+      "getViews",
+      "getBackgroundPage",
+      "isAllowedIncognitoAccess",
+      "isAllowedFileSchemeAccess",
+      "setUpdateUrlData"
+    ],
+    "events": [
+      "onRequest",
+      "onRequestExternal"
+    ],
+    "types": [
+      "ViewType"
+    ],
+    "description": "The <code>browser.extension</code> API has utilities that can be used by any extension page. It includes support for exchanging messages between an extension and its content scripts or between extensions, as described in detail in $(topic:messaging)[Message Passing]."
+  },
+  "extensionTypes": {
+    "file": "extension_types.json",
+    "permissions": [],
+    "functions": [],
+    "events": [],
+    "types": [
+      "ImageFormat",
+      "ImageDetails",
+      "RunAt",
+      "ExecutionWorld",
+      "CSSOrigin",
+      "InjectDetails",
+      "Date",
+      "ExtensionFileOrCode",
+      "PlainJSONValue"
+    ],
+    "description": "The <code>browser.extensionTypes</code> API contains type declarations for WebExtensions."
+  },
+  "geckoProfiler": {
+    "file": "geckoProfiler.json",
+    "permissions": [
+      "geckoProfiler"
+    ],
+    "functions": [
+      "start",
+      "stop",
+      "pause",
+      "resume",
+      "dumpProfileToFile",
+      "getProfile",
+      "getProfileAsArrayBuffer",
+      "getProfileAsGzippedArrayBuffer",
+      "getSymbols"
+    ],
+    "events": [
+      "onRunning"
+    ],
+    "types": [
+      "ProfilerFeature",
+      "supports"
+    ],
+    "description": "Exposes the browser's profiler."
+  },
+  "i18n": {
+    "file": "i18n.json",
+    "permissions": [],
+    "functions": [
+      "getAcceptLanguages",
+      "getMessage",
+      "getPreferredSystemLanguages",
+      "getUILanguage",
+      "detectLanguage"
+    ],
+    "events": [],
+    "types": [
+      "LanguageCode"
+    ],
+    "description": "Use the <code>browser.i18n</code> infrastructure to implement internationalization across your whole app or extension."
+  },
+  "identity": {
+    "file": "identity.json",
+    "permissions": [
+      "identity"
+    ],
+    "functions": [
+      "getAccounts",
+      "getAuthToken",
+      "getProfileUserInfo",
+      "removeCachedAuthToken",
+      "launchWebAuthFlow",
+      "getRedirectURL"
+    ],
+    "events": [
+      "onSignInChanged"
+    ],
+    "types": [
+      "AccountInfo"
+    ],
+    "description": "Use the chrome.identity API to get OAuth2 access tokens. "
+  },
+  "idle": {
+    "file": "idle.json",
+    "permissions": [
+      "idle"
+    ],
+    "functions": [
+      "queryState",
+      "setDetectionInterval"
+    ],
+    "events": [
+      "onStateChanged"
+    ],
+    "types": [
+      "IdleState"
+    ],
+    "description": "Use the <code>browser.idle</code> API to detect when the machine's idle state changes."
+  },
+  "management": {
+    "file": "management.json",
+    "permissions": [],
+    "functions": [
+      "getAll",
+      "get",
+      "install",
+      "getSelf",
+      "uninstallSelf",
+      "setEnabled"
+    ],
+    "events": [
+      "onDisabled",
+      "onEnabled",
+      "onInstalled",
+      "onUninstalled"
+    ],
+    "types": [
+      "IconInfo",
+      "ExtensionDisabledReason",
+      "ExtensionType",
+      "ExtensionInstallType",
+      "ExtensionInfo"
+    ],
+    "description": "The <code>browser.management</code> API provides ways to manage the list of extensions that are installed and running."
+  },
+  "networkStatus": {
+    "file": "network_status.json",
+    "permissions": [
+      "networkStatus"
+    ],
+    "functions": [
+      "getLinkInfo"
+    ],
+    "events": [
+      "onConnectionChanged"
+    ],
+    "types": [
+      "NetworkLinkInfo"
+    ],
+    "description": "This API provides the ability to determine the status of and detect changes in the network connection. This API can only be used in privileged extensions."
+  },
+  "notifications": {
+    "file": "notifications.json",
+    "permissions": [
+      "notifications"
+    ],
+    "functions": [
+      "create",
+      "update",
+      "clear",
+      "getAll",
+      "getPermissionLevel"
+    ],
+    "events": [
+      "onClosed",
+      "onClicked",
+      "onButtonClicked",
+      "onPermissionLevelChanged",
+      "onShowSettings",
+      "onShown"
+    ],
+    "types": [
+      "TemplateType",
+      "PermissionLevel",
+      "NotificationItem",
+      "CreateNotificationOptions",
+      "UpdateNotificationOptions"
+    ],
+    "description": ""
+  },
+  "pageAction": {
+    "file": "page_action.json",
+    "permissions": [
+      "manifest:page_action"
+    ],
+    "functions": [
+      "show",
+      "hide",
+      "isShown",
+      "setTitle",
+      "getTitle",
+      "setIcon",
+      "setPopup",
+      "getPopup",
+      "openPopup"
+    ],
+    "events": [
+      "onClicked"
+    ],
+    "types": [
+      "ImageDataType",
+      "OnClickData"
+    ],
+    "description": "Use the <code>browser.pageAction</code> API to put icons inside the address bar. Page actions represent actions that can be taken on the current page, but that aren't applicable to all pages."
+  },
+  "permissions": {
+    "file": "permissions.json",
+    "permissions": [],
+    "functions": [
+      "getAll",
+      "contains",
+      "request",
+      "remove"
+    ],
+    "events": [
+      "onAdded",
+      "onRemoved"
+    ],
+    "types": [
+      "Permissions",
+      "AnyPermissions"
+    ],
+    "description": ""
+  },
+  "privacy": {
+    "file": "privacy.json",
+    "permissions": [
+      "privacy"
+    ],
+    "functions": [],
+    "events": [],
+    "types": [],
+    "description": ""
+  },
+  "privacy.network": {
+    "file": "privacy.json",
+    "permissions": [
+      "privacy"
+    ],
+    "functions": [],
+    "events": [],
+    "types": [
+      "IPHandlingPolicy",
+      "tlsVersionRestrictionConfig",
+      "HTTPSOnlyModeOption"
+    ],
+    "description": "Use the <code>browser.privacy</code> API to control usage of the features in the browser that can affect a user's privacy."
+  },
+  "privacy.services": {
+    "file": "privacy.json",
+    "permissions": [
+      "privacy"
+    ],
+    "functions": [],
+    "events": [],
+    "types": [],
+    "description": "Use the <code>browser.privacy</code> API to control usage of the features in the browser that can affect a user's privacy."
+  },
+  "privacy.websites": {
+    "file": "privacy.json",
+    "permissions": [
+      "privacy"
+    ],
+    "functions": [],
+    "events": [],
+    "types": [
+      "TrackingProtectionModeOption",
+      "CookieConfig"
+    ],
+    "description": "Use the <code>browser.privacy</code> API to control usage of the features in the browser that can affect a user's privacy."
+  },
+  "proxy": {
+    "file": "proxy.json",
+    "permissions": [
+      "proxy"
+    ],
+    "functions": [],
+    "events": [
+      "onRequest",
+      "onError"
+    ],
+    "types": [
+      "ProxyConfig"
+    ],
+    "description": "Provides access to global proxy settings for Firefox and proxy event listeners to handle dynamic proxy implementations."
+  },
+  "publicSuffix": {
+    "file": "public_suffix.json",
+    "permissions": [
+      "publicSuffix"
+    ],
+    "functions": [
+      "isKnownSuffix",
+      "getKnownSuffix",
+      "getDomain"
+    ],
+    "events": [],
+    "types": [
+      "DomainEncoding"
+    ],
+    "description": "API to obtain the registrable domain / eTLD+1 from a domain name."
+  },
+  "runtime": {
+    "file": "runtime.json",
+    "permissions": [],
+    "functions": [
+      "getBackgroundPage",
+      "getContexts",
+      "openOptionsPage",
+      "getManifest",
+      "getURL",
+      "getDocumentId",
+      "getFrameId",
+      "setUninstallURL",
+      "reload",
+      "requestUpdateCheck",
+      "restart",
+      "connect",
+      "connectNative",
+      "sendMessage",
+      "sendNativeMessage",
+      "getBrowserInfo",
+      "getPlatformInfo",
+      "getPackageDirectoryEntry"
+    ],
+    "events": [
+      "onStartup",
+      "onInstalled",
+      "onSuspend",
+      "onSuspendCanceled",
+      "onUpdateAvailable",
+      "onBrowserUpdateAvailable",
+      "onConnect",
+      "onUserScriptConnect",
+      "onConnectExternal",
+      "onMessage",
+      "onMessageExternal",
+      "onUserScriptMessage",
+      "onRestartRequired",
+      "onPerformanceWarning"
+    ],
+    "types": [
+      "ContextFilter",
+      "ContextType",
+      "ExtensionContext",
+      "Port",
+      "MessageSender",
+      "PlatformOs",
+      "PlatformArch",
+      "PlatformInfo",
+      "BrowserInfo",
+      "RequestUpdateCheckStatus",
+      "OnInstalledReason",
+      "OnRestartRequiredReason",
+      "OnPerformanceWarningCategory",
+      "OnPerformanceWarningSeverity"
+    ],
+    "description": "Use the <code>browser.runtime</code> API to retrieve the background page, return details about the manifest, and listen for and respond to events in the app or extension lifecycle. You can also use this API to convert the relative path of URLs to fully-qualified URLs."
+  },
+  "scripting": {
+    "file": "scripting.json",
+    "permissions": [
+      "scripting"
+    ],
+    "functions": [
+      "executeScript",
+      "insertCSS",
+      "removeCSS",
+      "registerContentScripts",
+      "getRegisteredContentScripts",
+      "unregisterContentScripts",
+      "updateContentScripts"
+    ],
+    "events": [],
+    "types": [
+      "ScriptInjection",
+      "InjectionResult",
+      "InjectionTarget",
+      "CSSInjection",
+      "ContentScriptFilter",
+      "ExecutionWorld",
+      "RegisteredContentScript"
+    ],
+    "description": "Use the scripting API to execute script in different contexts."
+  },
+  "storage": {
+    "file": "storage.json",
+    "permissions": [
+      "storage"
+    ],
+    "functions": [],
+    "events": [
+      "onChanged"
+    ],
+    "types": [
+      "StorageChange",
+      "StorageArea"
+    ],
+    "description": "Use the <code>browser.storage</code> API to store, retrieve, and track changes to user data."
+  },
+  "telemetry": {
+    "file": "telemetry.json",
+    "permissions": [
+      "telemetry"
+    ],
+    "functions": [
+      "submitPing",
+      "canUpload",
+      "scalarAdd",
+      "scalarSet",
+      "scalarSetMaximum",
+      "keyedScalarAdd",
+      "keyedScalarSet",
+      "keyedScalarSetMaximum",
+      "recordEvent",
+      "registerScalars",
+      "registerEvents",
+      "setEventRecordingEnabled"
+    ],
+    "events": [],
+    "types": [
+      "ScalarType",
+      "ScalarData",
+      "EventData"
+    ],
+    "description": "Use the <code>browser.telemetry</code> API to send telemetry data to the Mozilla Telemetry service. Restricted to Mozilla privileged webextensions."
+  },
+  "test": {
+    "file": "test.json",
+    "permissions": [],
+    "functions": [
+      "withHandlingUserInput",
+      "notifyFail",
+      "notifyPass",
+      "log",
+      "sendMessage",
+      "fail",
+      "succeed",
+      "assertTrue",
+      "assertFalse",
+      "assertBool",
+      "assertDeepEq",
+      "assertEq",
+      "assertNoLastError",
+      "assertLastError",
+      "assertRejects",
+      "assertThrows",
+      "runTests"
+    ],
+    "events": [
+      "onMessage"
+    ],
+    "types": [
+      "ExpectedError",
+      "Promise"
+    ],
+    "description": "none"
+  },
+  "theme": {
+    "file": "theme.json",
+    "permissions": [],
+    "functions": [
+      "getCurrent",
+      "update",
+      "reset"
+    ],
+    "events": [
+      "onUpdated"
+    ],
+    "types": [
+      "ThemeUpdateInfo"
+    ],
+    "description": "The theme API allows customizing of visual elements of the browser."
+  },
+  "trial": {
+    "file": "trial_ml.json",
+    "permissions": [
+      "trialML"
+    ],
+    "functions": [],
+    "events": [],
+    "types": [],
+    "description": ""
+  },
+  "trial.ml": {
+    "file": "trial_ml.json",
+    "permissions": [
+      "trialML"
+    ],
+    "functions": [
+      "createEngine",
+      "runEngine",
+      "deleteCachedModels"
+    ],
+    "events": [
+      "onProgress"
+    ],
+    "types": [
+      "CreateEngineRequest",
+      "RunEngineRequest"
+    ],
+    "description": "Use the trial ML API to run Machine Learning models requests from extensions pages or content scripts."
+  },
+  "types": {
+    "file": "types.json",
+    "permissions": [],
+    "functions": [],
+    "events": [],
+    "types": [
+      "SettingScope",
+      "LevelOfControl",
+      "Setting"
+    ],
+    "description": "Contains types used by other schemas."
+  },
+  "userScripts": {
+    "file": "user_scripts.json",
+    "permissions": [
+      "manifest:user_scripts",
+      "userScripts"
+    ],
+    "functions": [
+      "register",
+      "register",
+      "update",
+      "unregister",
+      "getScripts",
+      "configureWorld",
+      "resetWorldConfiguration",
+      "getWorldConfigurations",
+      "execute"
+    ],
+    "events": [],
+    "types": [
+      "UserScriptOptions",
+      "RegisteredUserScript",
+      "ExecutionWorld",
+      "UserScriptFilter",
+      "ScriptSource",
+      "WorldProperties",
+      "UserScriptInjection",
+      "InjectionTarget",
+      "InjectionResult"
+    ],
+    "description": ""
+  },
+  "webNavigation": {
+    "file": "web_navigation.json",
+    "permissions": [
+      "webNavigation"
+    ],
+    "functions": [
+      "getFrame",
+      "getAllFrames"
+    ],
+    "events": [
+      "onBeforeNavigate",
+      "onCommitted",
+      "onDOMContentLoaded",
+      "onCompleted",
+      "onErrorOccurred",
+      "onCreatedNavigationTarget",
+      "onReferenceFragmentUpdated",
+      "onTabReplaced",
+      "onHistoryStateUpdated"
+    ],
+    "types": [
+      "TransitionType",
+      "TransitionQualifier",
+      "EventUrlFilters"
+    ],
+    "description": "Use the <code>browser.webNavigation</code> API to receive notifications about the status of navigation requests in-flight."
+  },
+  "webRequest": {
+    "file": "web_request.json",
+    "permissions": [
+      "webRequest"
+    ],
+    "functions": [
+      "handlerBehaviorChanged",
+      "filterResponseData",
+      "getSecurityInfo"
+    ],
+    "events": [
+      "onBeforeRequest",
+      "onBeforeSendHeaders",
+      "onSendHeaders",
+      "onHeadersReceived",
+      "onAuthRequired",
+      "onResponseStarted",
+      "onBeforeRedirect",
+      "onCompleted",
+      "onErrorOccurred"
+    ],
+    "types": [
+      "ResourceType",
+      "OnBeforeRequestOptions",
+      "OnBeforeSendHeadersOptions",
+      "OnSendHeadersOptions",
+      "OnHeadersReceivedOptions",
+      "OnAuthRequiredOptions",
+      "OnResponseStartedOptions",
+      "OnBeforeRedirectOptions",
+      "OnCompletedOptions",
+      "RequestFilter",
+      "HttpHeaders",
+      "BlockingResponse",
+      "CertificateInfo",
+      "CertificateTransparencyStatus",
+      "TransportWeaknessReasons",
+      "SecurityInfo",
+      "UploadData",
+      "UrlClassificationFlags",
+      "UrlClassificationParty",
+      "UrlClassification"
+    ],
+    "description": "Use the <code>browser.webRequest</code> API to observe and analyze traffic and to intercept, block, or modify requests in-flight."
+  },
+  "bookmarks": {
+    "file": "bookmarks.json",
+    "permissions": [
+      "bookmarks"
+    ],
+    "functions": [
+      "get",
+      "getChildren",
+      "getRecent",
+      "getTree",
+      "getSubTree",
+      "search",
+      "create",
+      "move",
+      "update",
+      "remove",
+      "removeTree"
+    ],
+    "events": [
+      "onCreated",
+      "onRemoved",
+      "onChanged",
+      "onMoved",
+      "onChildrenReordered",
+      "onImportBegan",
+      "onImportEnded"
+    ],
+    "types": [
+      "BookmarkTreeNodeUnmodifiable",
+      "BookmarkTreeNodeType",
+      "BookmarkTreeNode",
+      "CreateDetails"
+    ],
+    "description": "Use the <code>browser.bookmarks</code> API to create, organize, and otherwise manipulate bookmarks. Also see $(topic:override)[Override Pages], which you can use to create a custom Bookmark Manager page."
+  },
+  "commands": {
+    "file": "commands.json",
+    "permissions": [
+      "manifest:commands"
+    ],
+    "functions": [
+      "update",
+      "reset",
+      "getAll",
+      "openShortcutSettings"
+    ],
+    "events": [
+      "onCommand",
+      "onChanged"
+    ],
+    "types": [
+      "Command"
+    ],
+    "description": "Use the commands API to add keyboard shortcuts that trigger actions in your extension, for example, an action to open the browser action or send a command to the xtension."
+  },
+  "devtools": {
+    "file": "devtools.json",
+    "permissions": [
+      "manifest:devtools_page"
+    ],
+    "functions": [],
+    "events": [],
+    "types": [],
+    "description": ""
+  },
+  "devtools.inspectedWindow": {
+    "file": "devtools_inspected_window.json",
+    "permissions": [],
+    "functions": [
+      "eval",
+      "reload",
+      "getResources"
+    ],
+    "events": [
+      "onResourceAdded",
+      "onResourceContentCommitted"
+    ],
+    "types": [
+      "Resource"
+    ],
+    "description": "Use the <code>chrome.devtools.inspectedWindow</code> API to interact with the inspected window: obtain the tab ID for the inspected page, evaluate the code in the context of the inspected window, reload the page, or obtain the list of resources within the page."
+  },
+  "devtools.network": {
+    "file": "devtools_network.json",
+    "permissions": [],
+    "functions": [
+      "getHAR"
+    ],
+    "events": [
+      "onRequestFinished",
+      "onNavigated"
+    ],
+    "types": [
+      "Request"
+    ],
+    "description": "Use the <code>chrome.devtools.network</code> API to retrieve the information about network requests displayed by the Developer Tools in the Network panel."
+  },
+  "devtools.panels": {
+    "file": "devtools_panels.json",
+    "permissions": [],
+    "functions": [
+      "create",
+      "setOpenResourceHandler",
+      "openResource"
+    ],
+    "events": [
+      "onThemeChanged"
+    ],
+    "types": [
+      "ElementsPanel",
+      "SourcesPanel",
+      "ExtensionPanel",
+      "ExtensionSidebarPane",
+      "Button"
+    ],
+    "description": "Use the <code>chrome.devtools.panels</code> API to integrate your extension into Developer Tools window UI: create your own panels, access existing panels, and add sidebars."
+  },
+  "find": {
+    "file": "find.json",
+    "permissions": [
+      "find"
+    ],
+    "functions": [
+      "find",
+      "highlightResults",
+      "removeHighlighting"
+    ],
+    "events": [],
+    "types": [],
+    "description": "Use the <code>browser.find</code> API to interact with the browser's <code>Find</code> interface."
+  },
+  "history": {
+    "file": "history.json",
+    "permissions": [
+      "history"
+    ],
+    "functions": [
+      "search",
+      "getVisits",
+      "addUrl",
+      "deleteUrl",
+      "deleteRange",
+      "deleteAll"
+    ],
+    "events": [
+      "onVisited",
+      "onVisitRemoved",
+      "onTitleChanged"
+    ],
+    "types": [
+      "TransitionType",
+      "HistoryItem",
+      "VisitItem"
+    ],
+    "description": "Use the <code>browser.history</code> API to interact with the browser's record of visited pages. You can add, remove, and query for URLs in the browser's history. To override the history page with your own version, see $(topic:override)[Override Pages]."
+  },
+  "contextMenus": {
+    "file": "menus.json",
+    "permissions": [
+      "contextMenus"
+    ],
+    "functions": [],
+    "events": [],
+    "types": [],
+    "description": "Use the browser.contextMenus API to add items to the browser's context menu. You can choose what types of objects your context menu additions apply to, such as images, hyperlinks, and pages."
+  },
+  "menus": {
+    "file": "menus_child.json",
+    "permissions": [
+      "menus"
+    ],
+    "functions": [
+      "getTargetElement"
+    ],
+    "events": [],
+    "types": [],
+    "description": "The part of the menus API that is available in all extension contexts, including content scripts."
+  },
+  "normandyAddonStudy": {
+    "file": "normandyAddonStudy.json",
+    "permissions": [
+      "normandyAddonStudy"
+    ],
+    "functions": [
+      "getStudy",
+      "endStudy",
+      "getClientMetadata"
+    ],
+    "events": [
+      "onUnenroll"
+    ],
+    "types": [
+      "Study"
+    ],
+    "description": "Normandy Study API"
+  },
+  "omnibox": {
+    "file": "omnibox.json",
+    "permissions": [
+      "manifest:omnibox"
+    ],
+    "functions": [
+      "setDefaultSuggestion"
+    ],
+    "events": [
+      "onInputStarted",
+      "onInputChanged",
+      "onInputEntered",
+      "onInputCancelled",
+      "onDeleteSuggestion"
+    ],
+    "types": [
+      "DescriptionStyleType",
+      "OnInputEnteredDisposition",
+      "SuggestResult",
+      "DefaultSuggestResult"
+    ],
+    "description": "The omnibox API allows you to register a keyword with Firefox's address bar."
+  },
+  "pkcs11": {
+    "file": "pkcs11.json",
+    "permissions": [
+      "pkcs11"
+    ],
+    "functions": [
+      "isModuleInstalled",
+      "installModule",
+      "uninstallModule",
+      "getModuleSlots"
+    ],
+    "events": [],
+    "types": [],
+    "description": "PKCS#11 module management API"
+  },
+  "search": {
+    "file": "search.json",
+    "permissions": [
+      "search"
+    ],
+    "functions": [
+      "get",
+      "search",
+      "query"
+    ],
+    "events": [],
+    "types": [
+      "SearchEngine",
+      "Disposition"
+    ],
+    "description": "Use browser.search to interact with search engines."
+  },
+  "sessions": {
+    "file": "sessions.json",
+    "permissions": [
+      "sessions"
+    ],
+    "functions": [
+      "forgetClosedTab",
+      "forgetClosedWindow",
+      "getRecentlyClosed",
+      "getDevices",
+      "restore",
+      "setTabValue",
+      "getTabValue",
+      "removeTabValue",
+      "setWindowValue",
+      "getWindowValue",
+      "removeWindowValue"
+    ],
+    "events": [
+      "onChanged"
+    ],
+    "types": [
+      "Filter",
+      "Session",
+      "Device"
+    ],
+    "description": "Use the <code>chrome.sessions</code> API to query and restore tabs and windows from a browsing session."
+  },
+  "sidebarAction": {
+    "file": "sidebar_action.json",
+    "permissions": [
+      "manifest:sidebar_action"
+    ],
+    "functions": [
+      "setTitle",
+      "getTitle",
+      "setIcon",
+      "setPanel",
+      "getPanel",
+      "open",
+      "close",
+      "toggle",
+      "isOpen"
+    ],
+    "events": [],
+    "types": [
+      "ImageDataType"
+    ],
+    "description": "Use sidebar actions to add a sidebar to Firefox."
+  },
+  "tabGroups": {
+    "file": "tabGroups.json",
+    "permissions": [
+      "tabGroups"
+    ],
+    "functions": [
+      "get",
+      "move",
+      "query",
+      "update"
+    ],
+    "events": [
+      "onCreated",
+      "onMoved",
+      "onRemoved",
+      "onUpdated"
+    ],
+    "types": [
+      "Color",
+      "TabGroup"
+    ],
+    "description": "Use the browser.tabGroups API to interact with the browser's tab grouping system. You can use this API to modify, and rearrange tab groups."
+  },
+  "tabs": {
+    "file": "tabs.json",
+    "permissions": [],
+    "functions": [
+      "get",
+      "getCurrent",
+      "connect",
+      "sendMessage",
+      "create",
+      "duplicate",
+      "query",
+      "highlight",
+      "update",
+      "move",
+      "reload",
+      "warmup",
+      "remove",
+      "discard",
+      "detectLanguage",
+      "toggleReaderMode",
+      "captureTab",
+      "captureVisibleTab",
+      "executeScript",
+      "insertCSS",
+      "removeCSS",
+      "setZoom",
+      "getZoom",
+      "setZoomSettings",
+      "getZoomSettings",
+      "print",
+      "printPreview",
+      "saveAsPDF",
+      "show",
+      "hide",
+      "moveInSuccession",
+      "goForward",
+      "goBack",
+      "group",
+      "ungroup"
+    ],
+    "events": [
+      "onCreated",
+      "onUpdated",
+      "onMoved",
+      "onActivated",
+      "onHighlighted",
+      "onDetached",
+      "onAttached",
+      "onRemoved",
+      "onReplaced",
+      "onZoomChange"
+    ],
+    "types": [
+      "MutedInfoReason",
+      "MutedInfo",
+      "SharingState",
+      "Tab",
+      "ZoomSettingsMode",
+      "ZoomSettingsScope",
+      "ZoomSettings",
+      "PageSettings",
+      "TabStatus",
+      "WindowType",
+      "UpdatePropertyName",
+      "UpdateFilter"
+    ],
+    "description": "Use the <code>browser.tabs</code> API to interact with the browser's tab system. You can use this API to create, modify, and rearrange tabs in the browser."
+  },
+  "topSites": {
+    "file": "top_sites.json",
+    "permissions": [
+      "topSites"
+    ],
+    "functions": [
+      "get"
+    ],
+    "events": [],
+    "types": [
+      "MostVisitedURL"
+    ],
+    "description": "Use the chrome.topSites API to access the top sites that are displayed on the new tab page. "
+  },
+  "windows": {
+    "file": "windows.json",
+    "permissions": [],
+    "functions": [
+      "get",
+      "getCurrent",
+      "getLastFocused",
+      "getAll",
+      "create",
+      "update",
+      "remove"
+    ],
+    "events": [
+      "onCreated",
+      "onRemoved",
+      "onFocusChanged"
+    ],
+    "types": [
+      "WindowType",
+      "WindowState",
+      "Window",
+      "CreateType",
+      "GetInfo"
+    ],
+    "description": "Use the <code>browser.windows</code> API to interact with browser windows. You can use this API to create, modify, and rearrange windows in the browser."
+  }
+}

@@ -1,0 +1,16 @@
+
+#TabsToolbar {
+    visibility: collapse !important;
+}
+#nav-bar {
+    margin-top: -38px !important;
+    opacity: 0 !important;
+    transition: margin-top 0.2s ease, opacity 0.2s ease !important;
+    pointer-events: none !important;
+}
+#navigator-toolbox:hover #nav-bar,
+#nav-bar:focus-within {
+    margin-top: 0 !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}

@@ -1,0 +1,10 @@
+
+:root, #main-window, #browser, #navigator-toolbox, #nav-bar {
+    background-color: rgba(24, 24, 37, 0.75) !important;
+}
+#TabsToolbar {
+    visibility: collapse !important;
+}
+#urlbar-background {
+    background-color: rgba(17, 17, 27, 0.8) !important;
+}

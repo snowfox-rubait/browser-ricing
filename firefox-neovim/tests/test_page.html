@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Firefox Neovim Acceptance Testbed</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px 100px;
+      line-height: 1.6;
+      background: #1e1e2e;
+      color: #cdd6f4;
+    }
+    h1, h2 { color: #89b4fa; }
+    a { color: #f38ba8; text-decoration: underline; font-weight: bold; }
+    button {
+      background: #89b4fa;
+      color: #11111b;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 4px;
+    }
+    input[type=text], textarea {
+      background: #313244;
+      border: 1px solid #45475a;
+      color: #cdd6f4;
+      padding: 8px;
+      border-radius: 4px;
+      width: 320px;
+      font-family: inherit;
+    }
+    .card {
+      background: #181825;
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      border: 1px solid #313244;
+    }
+    #status-display {
+      background: #11111b;
+      border: 1px solid #a6e3a1;
+      color: #a6e3a1;
+      padding: 10px;
+      font-family: monospace;
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+    .scroll-spacer {
+      height: 1200px;
+      background: linear-gradient(180deg, #181825, #11111b);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #6c7086;
+    }
+    .rich-editor {
+      min-height: 60px;
+      background: #24273a;
+      border: 1px solid #5b6078;
+      border-radius: 4px;
+      padding: 8px;
+      outline: none;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+  <h1>Firefox Neovim Acceptance Suite</h1>
+  <div id="status-display">Status: Ready</div>
+
+  <div class="card">
+    <h2>Interactive Targets (Link Hints AT-04)</h2>
+    <ul>
+      <li><a href="#link1" id="link-doc" onclick="recordAction('Clicked Doc Link')">Link 1: Documentation</a></li>
+      <li><a href="#link2" id="link-repo" onclick="recordAction('Clicked Repo Link')">Link 2: Repository</a></li>
+      <li><a href="#link3" id="link-matrix" onclick="recordAction('Clicked Matrix Link')">Link 3: Capability Matrix</a></li>
+    </ul>
+    <button id="btn-save" onclick="recordAction('Button: Save')">Save Buffer</button>
+    <button id="btn-sync" onclick="recordAction('Button: Sync')">Sync Workspace</button>
+  </div>
+
+  <div class="card">
+    <h2>Text Inputs (Insert Mode Safety AT-03)</h2>
+    <input id="input-search" type="text" placeholder="Type here (Esc exits to NORMAL)..." onfocus="recordAction('Input focused')" onblur="recordAction('Input blurred')">
+  </div>
+
+  <div class="card">
+    <h2>Rich Code Editor / Contenteditable (AT-31)</h2>
+    <div id="editor-rich" class="rich-editor monaco-editor" contenteditable="true" onfocus="recordAction('Rich editor focused')" onblur="recordAction('Rich editor blurred')">function testEditor() { return true; }</div>
+  </div>
+
+  <div class="card">
+    <h2>Vertical Scroll Spacer (Motions AT-02 & Counts AT-29)</h2>
+    <div class="scroll-spacer">Mid-page content for vertical scroll verification</div>
+    <div id="bottom-marker">Bottom marker reached!</div>
+  </div>
+
+  <script>
+    function recordAction(msg, extra = {}) {
+      document.getElementById('status-display').innerText = "Status: " + msg + " at " + new Date().toLocaleTimeString();
+      window.__lastAction = msg;
+      try {
+        fetch('/event', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: msg, scrollY: window.scrollY, extra: extra })
+        }).catch(() => {});
+      } catch (e) {}
+    }
+
+    window.addEventListener('scroll', () => {
+      recordAction('Scroll', { scrollY: window.scrollY });
+    });
+
+    const searchInput = document.getElementById('input-search');
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        recordAction('Input Typed', { value: e.target.value });
+      });
+    }
+
+    const richEd = document.getElementById('editor-rich');
+    if (richEd) {
+      richEd.addEventListener('input', (e) => {
+        recordAction('Rich Editor Typed', { text: richEd.innerText });
+      });
+    }
+  </script>
+</body>
+</html>

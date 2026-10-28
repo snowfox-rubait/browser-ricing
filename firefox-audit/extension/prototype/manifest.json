@@ -1,0 +1,49 @@
+{
+  "manifest_version": 2,
+  "name": "Firefox Neovim Capability Audit Prototype",
+  "version": "1.0.0",
+  "description": "Empirical testbed for keyboard interception, modal navigation, link hints, tabs and command system",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "neovim-audit@local"
+    }
+  },
+  "permissions": [
+    "tabs",
+    "tabHide",
+    "history",
+    "bookmarks",
+    "downloads",
+    "storage",
+    "contextualIdentities",
+    "cookies",
+    "webNavigation",
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "sidebar_action": {
+    "default_icon": "icon.png",
+    "default_title": "Buffer & Tab Manager",
+    "default_panel": "sidebar.html"
+  },
+  "commands": {
+    "open-command-palette": {
+      "suggested_key": {
+        "default": "Alt+P"
+      },
+      "description": "Trigger Modal Command Palette"
+    }
+  }
+}

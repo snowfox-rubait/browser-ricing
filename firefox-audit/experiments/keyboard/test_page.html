@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Firefox Neovim Keymap & Hint Test Page</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px 100px;
+      line-height: 1.6;
+      background: #1e1e2e;
+      color: #cdd6f4;
+    }
+    h1, h2 { color: #89b4fa; }
+    a { color: #f38ba8; text-decoration: underline; font-weight: bold; }
+    button {
+      background: #89b4fa;
+      color: #11111b;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 4px;
+    }
+    input[type=text] {
+      background: #313244;
+      border: 1px solid #45475a;
+      color: #cdd6f4;
+      padding: 8px;
+      border-radius: 4px;
+      width: 300px;
+    }
+    .card {
+      background: #181825;
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      border: 1px solid #313244;
+    }
+    #action-log {
+      background: #11111b;
+      border: 1px solid #a6e3a1;
+      color: #a6e3a1;
+      padding: 12px;
+      font-family: monospace;
+      min-height: 40px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Neovim Browser Empirical Testbed</h1>
+  <div id="action-log">Action Log: Initialized</div>
+
+  <div class="card">
+    <h2>Interactive Links & Actions</h2>
+    <p>Test link hints with <code>f</code>:</p>
+    <ul>
+      <li><a href="#test1" onclick="logAction('Clicked Link 1: Documentation')">Link 1: Documentation</a></li>
+      <li><a href="#test2" onclick="logAction('Clicked Link 2: Repository')">Link 2: Repository</a></li>
+      <li><a href="#test3" onclick="logAction('Clicked Link 3: Audit Matrix')">Link 3: Audit Matrix</a></li>
+    </ul>
+    <button onclick="logAction('Executed Button Action: Save')">Button: Save Buffer</button>
+    <button onclick="logAction('Executed Button Action: Reload')">Button: Reload Engine</button>
+  </div>
+
+  <div class="card">
+    <h2>Form Controls (Auto-Insert Mode Test)</h2>
+    <p>Focusing these fields should auto-switch mode to <code>INSERT</code>:</p>
+    <input id="test-input" type="text" placeholder="Type here (Esc to exit to Normal)..." onfocus="logAction('Input Focused')" onblur="logAction('Input Blurred')">
+  </div>
+
+  <script>
+    function logAction(msg) {
+      document.getElementById('action-log').innerText = "Action Log: " + msg + " at " + new Date().toLocaleTimeString();
+      console.log("[TestPage Log]", msg);
+    }
+  </script>
+</body>
+</html>
