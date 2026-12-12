@@ -25,8 +25,8 @@
     "newtab": "newtab.html"
   },
   "icons": {
-    "32": "icon-32.png",
-    "48": "icon-48.png"
+    "32": "icon-32.svg",
+    "48": "icon-48.svg"
   },
   "background": {
     "scripts": [

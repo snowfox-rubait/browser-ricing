@@ -34,7 +34,7 @@
     }
   ],
   "sidebar_action": {
-    "default_icon": "icon.png",
+    "default_icon": "icon.svg",
     "default_title": "Buffer & Tab Manager",
     "default_panel": "sidebar.html"
   },
