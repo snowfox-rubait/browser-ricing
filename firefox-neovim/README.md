@@ -2,11 +2,15 @@
 
 > **A keyboard-first Firefox operating environment modeled after the interaction architecture and muscle memory of LazyVim on Linux/Hyprland.**
 
-[![Acceptance Suite](https://img.shields.io/badge/Acceptance%20Suite-100%25%20PASS-success)]()
 [![Platform](https://img.shields.io/badge/Platform-Arch%20%7C%20Hyprland%20%7C%20Wayland-blue)]()
 [![Theme](https://img.shields.io/badge/Theme-Catppuccin%20Mocha-mauve)]()
 
 ---
+
+> Canonical shipping extension: `extension/` v1.0.1 (MV2 today; MV3
+> migration scheduled). Test status: ~8 criteria genuinely asserted,
+> ~17 inferred from one grep, ~19 screenshot-checked without state
+> assertions, rest untested — see [`../STATUS.md`](../STATUS.md).
 
 ## 🌟 Highlights
 
@@ -53,8 +57,6 @@ firefox-neovim/
 │   │   ├── downloads.js               <- Download queries & openers
 │   │   ├── commands.js                <- Command execution engine
 │   │   └── native.js                  <- Native messaging bridge client
-│   └── dist/
-│       └── firefox_neovim_environment-1.0.0.zip
 ├── firefox/
 │   ├── userChrome.css                 <- Zero-chrome / tabbar collapse styling
 │   ├── userContent.css                <- about:blank styling
@@ -68,8 +70,8 @@ firefox-neovim/
 └── tests/
     ├── test_page.html                 <- Interactive DOM acceptance testbed
     ├── test_acceptance.py             <- Automated test runner
-    ├── acceptance_results.json        <- Automated test results (100% pass)
-    └── screenshots/                   <- Real Wayland window captures
+    ├── acceptance_results.json        <- Recorded results (see ../../STATUS.md for honest status)
+    └── screenshots/                   <- Local captures, kept on PC (gitignored)
 ```
 
 ---
@@ -78,7 +80,7 @@ firefox-neovim/
 
 Run the 1-click installer:
 ```bash
-/home/test/Work/firefox-neovim/install/setup.sh
+bash install/setup.sh
 ```
 
 Then launch Firefox using the customized profile:
@@ -87,7 +89,7 @@ firefox --profile ~/.mozilla/firefox/neovim-profile
 ```
 Or run directly with auto-reload for development:
 ```bash
-npx web-ext run --source-dir /home/test/Work/firefox-neovim/extension --firefox-profile ~/.mozilla/firefox/neovim-profile --keep-profile-changes
+npx web-ext run --source-dir ./extension --firefox-profile ~/.mozilla/firefox/neovim-profile --keep-profile-changes
 ```
 
 For the complete keybinding reference and commands manual, see [USER_GUIDE.md](docs/USER_GUIDE.md).

@@ -1,3 +1,9 @@
+> **Frozen snapshot, archived 2026-12-13.** This was the only document
+> that challenged the "100% PASS" claim, which is why it is preserved.
+> It cites sources not in this repo and contains stale claims (see
+> audit-2026-12-10/AUDIT.md §2.6). For current status see
+> [`../STATUS.md`](../STATUS.md). Do not edit except this header.
+
 # 🦊 Firefox Neovim Environment — Project Overview
 
 > Central reference for the project itself: what it is, how it's built, what's confirmed vs. claimed, and where things stand. For *how to use the browser day-to-day*, see [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md) instead — this file is about the project, not the keybindings.

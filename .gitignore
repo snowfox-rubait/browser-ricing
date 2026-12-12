@@ -8,3 +8,12 @@ test-profile/
 **/dist/
 **/*.zip
 **/*.tar.gz
+
+# Screenshots and research dumps: kept on rubait's PC, not in git (audit §6, 2026-12-13)
+*.png
+!firefox-neovim/extension/icon-32.png
+!firefox-neovim/extension/icon-48.png
+!firefox-audit/extension/prototype/icon.png
+firefox-audit/research/schemas/
+firefox-audit/research/browser.xhtml
+firefox-audit/research/firefox_default_prefs.json

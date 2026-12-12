@@ -27,8 +27,26 @@ builds the extension zip itself — no committed build artifacts needed.
 
 ## Status
 
-Test status is under review: the acceptance suite's headline claim is being
-re-checked against what `firefox-neovim/tests/test_acceptance.py` actually
-asserts (see `firefox-neovim/docs/PROJECT_OVERVIEW.md` §7). Treat the
-per-criterion results in `firefox-neovim/tests/acceptance_results.json` with
-caution until that lands.
+Canonical shipping code is `firefox-neovim/extension/` v1.0.1. The audit
+prototype's tree/buffer sidebar is abandoned; the product uses transient
+pickers. `firefox-audit/` is frozen history (see its README). This stays
+one repo: audit evidence next to the implementation it led to.
+
+Honest test status: of 50 recorded acceptance keys, ~8 criteria are
+genuinely asserted, ~17 are inferred from a single grep, ~19 are
+screenshot-checked without assertions on browser state, and the rest are
+untested. The former "100% PASS" badge has been removed; see
+[`STATUS.md`](STATUS.md) and audit §2.4/§4.2.
+
+Build artifacts are not committed (`**/dist/`, zips and tarballs are
+gitignored); publish via GitHub Releases if this is ever shipped.
+Screenshots and the vendored Firefox research schemas likewise live on
+rubait's PC, not in git.
+
+MV2→MV3 migration is scheduled before Firefox deprecates MV2 (tracked in
+GitHub issues); the extension is still MV2 today.
+
+## Roadmap
+
+- Tab workspaces with sub-groups: future idea only, not implemented and
+  not a promised feature.
