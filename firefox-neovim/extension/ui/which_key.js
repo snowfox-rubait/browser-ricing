@@ -122,22 +122,22 @@ window.NeovimWhichKey = {
             return true;
         }
 
-        if (this.currentTrieNode && this.currentTrieNode[key]) {
-            const target = this.currentTrieNode[key];
-            if (target.action) {
-                // Leaf command found! Execute action and ensure mode returns to NORMAL
-                const actionToRun = target.action;
-                this.close();
-                NeovimModeManager.setMode("NORMAL");
-                NeovimModeManager.dispatchAction(actionToRun);
-                return true;
-            } else if (typeof target === "object") {
-                // Descend into sub-namespace
-                this.currentTrieNode = target;
-                this.breadcrumb.push(key);
-                this.render();
-                return true;
-            }
+        const resolution = NeovimPureLogic.resolveTrieKey(this.currentTrieNode, key);
+        const target = resolution.target;
+
+        if (resolution.type === "action") {
+            // Leaf command found! Execute action and ensure mode returns to NORMAL
+            const actionToRun = target.action;
+            this.close();
+            NeovimModeManager.setMode("NORMAL");
+            NeovimModeManager.dispatchAction(actionToRun);
+            return true;
+        } else if (resolution.type === "namespace") {
+            // Descend into sub-namespace
+            this.currentTrieNode = target;
+            this.breadcrumb.push(key);
+            this.render();
+            return true;
         }
 
         // Invalid key in which-key resets cleanly (AT-28)

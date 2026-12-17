@@ -11,26 +11,7 @@ window.NeovimPicker = {
     onSelectCallback: null,
 
     fuzzyMatch(text, query) {
-        if (!query) return { match: true, score: 0 };
-        text = text.toLowerCase();
-        query = query.toLowerCase();
-
-        // Exact substring match gives highest priority
-        const subIdx = text.indexOf(query);
-        if (subIdx !== -1) {
-            return { match: true, score: 1000 - subIdx };
-        }
-
-        // Subsequence match
-        let qIdx = 0;
-        let score = 0;
-        for (let i = 0; i < text.length && qIdx < query.length; i++) {
-            if (text[i] === query[qIdx]) {
-                score += (text[i - 1] === " " || text[i - 1] === "/" || text[i - 1] === "-") ? 20 : 5;
-                qIdx++;
-            }
-        }
-        return { match: qIdx === query.length, score };
+        return NeovimPureLogic.fuzzyMatch(text, query);
     },
 
     open({ title = "Picker", items = [], placeholder = "Type to filter...", onSelect }) {
@@ -198,20 +179,7 @@ window.NeovimPicker = {
     },
 
     filter(query) {
-        if (!query.trim()) {
-            this.filtered = [...this.items];
-        } else {
-            const scored = [];
-            for (const item of this.items) {
-                const targetText = `${item.title || ""} ${item.url || ""} ${item.desc || ""} ${item.name || ""}`;
-                const res = this.fuzzyMatch(targetText, query);
-                if (res.match) {
-                    scored.push({ item, score: res.score });
-                }
-            }
-            scored.sort((a, b) => b.score - a.score);
-            this.filtered = scored.map(s => s.item);
-        }
+        this.filtered = NeovimPureLogic.filterItems(this.items, query);
         this.selectedIndex = 0;
         this.render();
     },

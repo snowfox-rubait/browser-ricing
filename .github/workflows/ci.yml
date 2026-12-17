@@ -11,6 +11,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Run unit tests
+        run: npm test
       - name: Validate extension manifest JSON
         run: python3 -m json.tool firefox-neovim/extension/manifest.json > /dev/null
       - name: JavaScript syntax check

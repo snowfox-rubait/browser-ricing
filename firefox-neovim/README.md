@@ -49,14 +49,16 @@ firefox-neovim/
 │   │   ├── hints.js                   <- Link hint overlay engine ('f')
 │   │   ├── page_navigation.js         <- Scrolling, motions, counts ('5j')
 │   │   └── selection.js               <- Visual mode caret & text selection
-│   ├── background/
-│   │   ├── main.js                    <- Message router & commands coordinator
-│   │   ├── tabs.js                    <- Buffer lifecycle & tabHide management
-│   │   ├── history.js                 <- Browsing history queries
-│   │   ├── bookmarks.js               <- Bookmarks management
-│   │   ├── downloads.js               <- Download queries & openers
-│   │   ├── commands.js                <- Command execution engine
-│   │   └── native.js                  <- Native messaging bridge client
+│   ├── utils/
+│   │   └── pure_logic.js              <- Shared pure logic (trie, hints, picker filtering)
+│   └── background/
+│       ├── main.js                    <- Message router & commands coordinator
+│       ├── tabs.js                    <- Buffer lifecycle & tabHide management
+│       ├── history.js                 <- Browsing history queries
+│       ├── bookmarks.js               <- Bookmarks management
+│       ├── downloads.js               <- Download queries & openers
+│       ├── commands.js                <- Command execution engine
+│       └── native.js                  <- Native messaging bridge client
 ├── firefox/
 │   ├── userChrome.css                 <- Zero-chrome / tabbar collapse styling
 │   ├── userContent.css                <- about:blank styling
@@ -68,11 +70,15 @@ firefox-neovim/
 ├── install/
 │   └── setup.sh                       <- 1-click automated installation script
 └── tests/
+    ├── unit/
+    │   └── pure_logic.test.js         <- Node.js unit tests
     ├── test_page.html                 <- Interactive DOM acceptance testbed
     ├── test_acceptance.py             <- Automated test runner
     ├── acceptance_results.json        <- Recorded results (see ../../STATUS.md for honest status)
     └── screenshots/                   <- Local captures, kept on PC (gitignored)
 ```
+
+
 
 ---
 

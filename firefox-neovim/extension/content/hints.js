@@ -6,18 +6,7 @@ window.NeovimHints = {
     host: null,
 
     generateLabels(count) {
-        const labels = [];
-        const chars = this.HINT_CHARS;
-        for (let i = 0; i < count; i++) {
-            let label = "";
-            let num = i;
-            do {
-                label = chars[num % chars.length] + label;
-                num = Math.floor(num / chars.length) - 1;
-            } while (num >= 0);
-            labels.push(label);
-        }
-        return labels;
+        return NeovimPureLogic.generateLabels(count, this.HINT_CHARS);
     },
 
     activate() {

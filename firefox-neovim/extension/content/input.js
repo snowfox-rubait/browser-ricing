@@ -110,19 +110,20 @@
 
             // Key sequence resolution
             const activeNode = pendingTrieNode || NeovimKeymaps.NORMAL;
-            const target = activeNode[e.key];
+            const resolution = NeovimPureLogic.resolveTrieKey(activeNode, e.key);
+            const target = resolution.target;
 
-            if (target) {
+            if (resolution.type !== "invalid") {
                 e.preventDefault();
                 e.stopPropagation();
                 clearTimeout(sequenceTimer);
 
-                if (target.action) {
+                if (resolution.type === "action") {
                     // Leaf action reached!
                     const countVal = pendingCount ? parseInt(pendingCount, 10) : 1;
                     resetSequence();
                     NeovimModeManager.dispatchAction(target.action, countVal);
-                } else if (typeof target === "object") {
+                } else if (resolution.type === "namespace") {
                     // Intermediate multi-key node (e.g. 'g' in 'gg', 'y' in 'yy')
                     pendingTrieNode = target;
                     sequenceTimer = setTimeout(resetSequence, NeovimSettings.keyTimeoutMs);
