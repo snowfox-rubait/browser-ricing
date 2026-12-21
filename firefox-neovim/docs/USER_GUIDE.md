@@ -25,7 +25,7 @@ Whenever you are inside Firefox, keep these **four master keys** in mind:
 | <kbd>Space</kbd> | **Leader Key** | Summons the **Which-Key** discovery menu with all available namespaces (`Find`, `Buffers`, `Search`, `Theme`, `Windows`). |
 | <kbd>:</kbd> | **Command Mode** | Opens the floating bottom command line for typing Vim commands (`:tabnew`, `:b`, `:theme`, `:q`, etc.). |
 | <kbd>f</kbd> | **Hint Mode** | Overlays short 2-letter tags on all clickable links and buttons. Type the letters to click! |
-| <kbd>Esc</kbd> | **Universal Reset** | **The panic button.** Closes any active picker, which-key, command prompt, or hint overlay, blurs text inputs, and instantly returns to `NORMAL` mode. |
+| <kbd>Esc</kbd> (or <kbd>Ctrl</kbd>+<kbd>[</kbd>) | **Universal Reset** | **The panic button.** Closes any active picker, which-key, command prompt, or hint overlay, blurs text inputs, and instantly returns to `NORMAL` mode. |
 
 
 ---
@@ -56,8 +56,10 @@ Conventional browsers force you into a mouse-driven paradigm of tabs, toolbars, 
 | <kbd>r</kbd> | Reload current page | Buffer reload |
 | <kbd>R</kbd> | Hard reload (bypass browser cache) | Buffer force reload |
 | <kbd>y</kbd> <kbd>y</kbd> | Yank current page URL to system clipboard | Yank line (`yy`) |
-| <kbd>i</kbd> | Enter `INSERT` mode manually | Insert (`i`) |
-| <kbd>v</kbd> | Enter `VISUAL` mode (caret selection) | Visual (`v`) |
+| <kbd>i</kbd> / <kbd>I</kbd> | Enter `PASSTHROUGH` mode (keys go to the website; see below) | — |
+| <kbd>v</kbd> | Enter `VISUAL` mode (shows `-- VISUAL --`; no visual motions are bound yet) | Visual (`v`) |
+
+`INSERT` mode has no key of its own: it starts automatically when a text field gets focus (see the Insert Mode section below).
 
 #### 🔢 Using Counts:
 Motions support numeric multipliers!
@@ -83,6 +85,7 @@ Motions support numeric multipliers!
 | <kbd>Space</kbd> <kbd>b</kbd> <kbd>y</kbd> | **Duplicate Buffer**| Duplicate the current buffer (`:dup`). |
 | <kbd>Space</kbd> <kbd>b</kbd> <kbd>h</kbd> | **Hide Buffer** | Hide the background buffer from view without closing it. |
 | <kbd>Space</kbd> <kbd>b</kbd> <kbd>c</kbd> | **New Buffer** | Open a fresh new tab buffer (`about:newtab`). |
+| <kbd>Space</kbd> <kbd>q</kbd> <kbd>q</kbd> | **Close Buffer** | Close the currently active tab (same as <kbd>Space</kbd> <kbd>b</kbd> <kbd>d</kbd>). |
 
 ---
 
@@ -153,9 +156,16 @@ You can type the next letter to open a sub-namespace:
 * <kbd>Space</kbd> <kbd>t</kbd> <kbd>c</kbd> → **Current Theme:** Display banner and desktop notification with the active theme and color palette.
 
 ### 🔎 `<leader>s` (Search Namespace)
-* <kbd>Space</kbd> <kbd>s</kbd> <kbd>p</kbd> → Page search.
+* <kbd>Space</kbd> <kbd>s</kbd> <kbd>p</kbd> → Page search. *(Mapped, but not implemented yet: nothing happens. The same applies to <kbd>/</kbd> in `NORMAL` mode.)*
 * <kbd>Space</kbd> <kbd>s</kbd> <kbd>g</kbd> → Web search prompt.
 * <kbd>Space</kbd> <kbd>s</kbd> <kbd>i</kbd> → **System Info:** Queries host Linux OS, kernel, and Hyprland compositor info via Native Messaging.
+
+### 🪟 `<leader>w` (Window Namespace)
+* <kbd>Space</kbd> <kbd>w</kbd> <kbd>c</kbd> → Close window. *(Mapped, but not implemented yet: nothing happens.)*
+* <kbd>Space</kbd> <kbd>w</kbd> <kbd>n</kbd> → New window. *(Mapped, but not implemented yet: nothing happens.)*
+
+### 🚪 `<leader>q` (Quit Namespace)
+* <kbd>Space</kbd> <kbd>q</kbd> <kbd>q</kbd> → Close the current buffer.
 
 ---
 
@@ -168,19 +178,28 @@ Press <kbd>:</kbd> in `NORMAL` mode to open the floating command prompt at the b
 | Command | Aliases | Description | Example Usage |
 | :--- | :--- | :--- | :--- |
 | `:tabnew [url]` | `:tnew`, `:e`, `:open` | Open a new tab (or load a URL). | `:tabnew https://github.com` |
-| `:tabclose` | `:bd`, `:bdelete`, `:q` | Close the current buffer. | `:tabclose` or `:bd` |
+| `:tabclose` | `:bd`, `:bdelete`, `:q`, `:q!` | Close the current buffer. | `:tabclose` or `:bd` |
 | `:tabnext` | `:bn`, `:bnext` | Switch to the next buffer. | `:tabnext` or `:bn` |
 | `:tabprevious` | `:bp`, `:bprev` | Switch to the previous buffer. | `:tabprevious` or `:bp` |
 | `:tabduplicate`| `:dup` | Duplicate the current buffer. | `:dup` |
 | `:tabhide` | `:hide` | Hide background buffer from the tabstrip. | `:tabhide` |
+| `:tabrestore` | `:restore`, `:undo`, `:u` | Reopen the last closed buffer. | `:tabrestore` |
 | `:buffers` | `:ls`, `:b` | Open the Buffer Picker. | `:buffers` or `:ls` |
-| `:theme [name]`| `:colorscheme`, `:colo` | Switch Omarchy theme or open picker. | `:theme tokyo-night` |
+| `:b <n\|text>` | — | Switch straight to a buffer by number, or to the first one whose title or URL contains the text. | `:b 2` or `:b github` |
+| `:back` | `:ba` | Navigate back in history. | `:back` |
+| `:forward` | `:fo`, `:fwd` | Navigate forward in history. | `:forward` |
+| `:pin` | `:togglepin` | Toggle pin on the current buffer. | `:pin` |
+| `:mute` | `:togglemute` | Toggle audio mute on the current buffer. | `:mute` |
+| `:theme [name]`| `:colorscheme`, `:colors` | Switch Omarchy theme or open picker. | `:theme tokyo-night` |
 | `:history` | `:hist` | Open the History Picker. | `:history` |
 | `:bookmarks` | `:bm` | Open the Bookmarks Picker. | `:bookmarks` |
 | `:downloads` | `:dl` | Open the Downloads Picker. | `:downloads` |
+| `:download [url]` | `:dlurl`, `:dl [url]` | Download the given URL; with no URL, open the Downloads Picker. | `:download https://example.com/file.pdf` |
 | `:reload` | `:r` | Reload current page. | `:reload` or `:r` |
-| `:reloadhard` | `:r!` | Hard reload bypassing cache. | `:reloadhard` or `:r!` |
+| `:reload!` | `:r!` | Hard reload bypassing cache. | `:reload!` or `:r!` |
+| `:containers` | `:context` | Open the container picker for a new buffer. | `:containers` |
 | `:sysinfo` | `:info` | Query host kernel, distro, and Hyprland desktop info. | `:sysinfo` |
+| `:help` | `:h` | Open the Which-Key guide. | `:help` |
 
 ### Command Mode Superpowers
 * **Autocompletion:** Type a partial command (e.g. `:th` or `:tab`) and press <kbd>Tab</kbd> to autocomplete.
@@ -270,13 +289,18 @@ window.NeovimSettings = {
 
 ### Adding New Keybindings
 Edit `extension/config/keymaps.js`:
-Add bindings to `NORMAL` mode or under any `<leader>` sub-namespace dictionary:
+Add bindings to the `NORMAL` table or under a namespace of the `LEADER` table. Each leaf names an `action` that `dispatchAction` in `extension/content/modes.js` handles, plus a `desc` shown by Which-Key:
 ```javascript
-// Example: Add a shortcut to toggle reader mode under <leader>r
-leaderKeymaps: {
-    "r": { description: "Reader Mode", command: "toggleReaderMode" }
+// Example: <leader>bD as a second "close buffer" binding
+LEADER: {
+    "b": {
+        name: "+Buffer",
+        // ...existing entries...
+        "D": { action: "CLOSE_BUFFER", desc: "Close buffer" }
+    }
 }
 ```
+A brand-new action also needs a `case` in `dispatchAction`; unknown actions only log `Unhandled action` to the console.
 
 ### Customizing Chrome Styling
 Edit `firefox/userChrome.css` (or `omarchy/themed/firefox-userChrome.css.tpl`) to customize font sizes, tabs, border radius, or transparency levels.
