@@ -7,7 +7,7 @@ zero-chrome `userChrome.css`, and a native-messaging bridge to Hyprland.
 Built for LazyVim muscle memory; keyboard-first, mouse optional.
 
 > Status, honestly: extension v1.0.1, **Manifest V2 today** (MV3 migration
-> tracked in issue #3), acceptance coverage is partial (~8 of 50 criteria
+> tracked in issue #3), acceptance coverage is partial (6 of 50 keys
 > genuinely asserted — see [`STATUS.md`](STATUS.md)). Personal project,
 > MIT licensed, contributions welcome.
 

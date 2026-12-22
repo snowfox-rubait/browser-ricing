@@ -26,8 +26,9 @@ The "100% PASS" badge is removed. Of 50 recorded acceptance keys
   plus runner-only AT-49/AT-50);
 - 7 inferred from source/config text or file existence;
 - 12 screenshot-only, with no assertion on browser state;
-- 25 untested (17 of them set PASS after one grep of
-  `config/commands.js`).
+- 25 untested (15 of them set PASS after one grep of
+  `config/commands.js`; that grep also sets AT-11/AT-12, which count as
+  inferred).
 
 Only 4 of the spec's 48 criteria are asserted. Numbering drift: the spec
 has 48 criteria, the runner writes 50 keys (AT-49/AT-50 have no spec
