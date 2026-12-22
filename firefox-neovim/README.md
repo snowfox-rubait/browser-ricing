@@ -8,9 +8,11 @@
 ---
 
 > Canonical shipping extension: `extension/` v1.0.1 (MV2 today; MV3
-> migration scheduled). Test status: ~8 criteria genuinely asserted,
-> ~17 inferred from one grep, ~19 screenshot-checked without state
-> assertions, rest untested — see [`../STATUS.md`](../STATUS.md).
+> migration scheduled). Test status: of 50 acceptance keys, 6 asserted,
+> 7 inferred from source text, 12 screenshot-checked without state
+> assertions, 25 untested — see
+> [`tests/ACCEPTANCE_AUDIT.md`](tests/ACCEPTANCE_AUDIT.md) and
+> [`../STATUS.md`](../STATUS.md).
 
 ## 🌟 Highlights
 

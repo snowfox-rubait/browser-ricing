@@ -1,6 +1,7 @@
 # Status — browser-ricing
 
-Last updated: 2026-12-13 (audit §6 resolutions, rubait's decisions).
+Last updated: 2026-12-21 (per-key acceptance audit, #7).
+Previous: 2026-12-13 (audit §6 resolutions, rubait's decisions).
 
 ## Current state
 
@@ -16,13 +17,24 @@ Last updated: 2026-12-13 (audit §6 resolutions, rubait's decisions).
 
 ## Honest test status
 
-The "100% PASS" badge is removed. Of 50 recorded acceptance keys:
-~8 criteria genuinely asserted (native bridge + static checks),
-~17 inferred from a single grep of `config/commands.js`,
-~19 screenshot-checked with no assertion on browser state, and the
-rest untested. Spec/test numbering also drifted (48 vs 50 criteria).
+The "100% PASS" badge is removed. Of 50 recorded acceptance keys
+(audited per key in
+[`firefox-neovim/tests/ACCEPTANCE_AUDIT.md`](firefox-neovim/tests/ACCEPTANCE_AUDIT.md),
+2026-12-21):
+
+- 6 asserted (native bridge: AT-35, AT-36, AT-37 partially, AT-46,
+  plus runner-only AT-49/AT-50);
+- 7 inferred from source/config text or file existence;
+- 12 screenshot-only, with no assertion on browser state;
+- 25 untested (15 of them set PASS after one grep of
+  `config/commands.js`; that grep also sets AT-11/AT-12, which count as
+  inferred).
+
+Only 4 of the spec's 48 criteria are asserted. Numbering drift: the spec
+has 48 criteria, the runner writes 50 keys (AT-49/AT-50 have no spec
+section), and AT-15, AT-34, AT-40, AT-41 and AT-42 name a different
+criterion than the spec's; the audit lists each.
 `acceptance_results.json` records what the runner wrote, not proof.
-Next step when wanted: a real per-criterion audit.
 
 ## Decisions (audit §6, 2026-12-13)
 

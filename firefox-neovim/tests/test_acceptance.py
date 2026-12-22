@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """
 Firefox Neovim Automated Acceptance Test Runner
-Comprehensive verification suite with real assertions and visual proof for AT-01 through AT-48.
+Covers the spec's 48 criteria (AT-01 through AT-48, firefox_ricing.md §§63-110)
+plus two runner-only keys (AT-49/AT-50, Omarchy theme). Not every key is a real
+assertion: see tests/ACCEPTANCE_AUDIT.md for what each PASS is backed by.
 """
 import os
 import sys

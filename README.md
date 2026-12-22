@@ -7,7 +7,7 @@ zero-chrome `userChrome.css`, and a native-messaging bridge to Hyprland.
 Built for LazyVim muscle memory; keyboard-first, mouse optional.
 
 > Status, honestly: extension v1.0.1, **Manifest V2 today** (MV3 migration
-> tracked in issue #3), acceptance coverage is partial (~8 of 50 criteria
+> tracked in issue #3), acceptance coverage is partial (6 of 50 keys
 > genuinely asserted — see [`STATUS.md`](STATUS.md)). Personal project,
 > MIT licensed, contributions welcome.
 
@@ -43,10 +43,11 @@ prototype's tree/buffer sidebar is abandoned; the product uses transient
 pickers. `firefox-audit/` is frozen history (see its README). This stays
 one repo: audit evidence next to the implementation it led to.
 
-Honest test status: of 50 recorded acceptance keys, ~8 criteria are
-genuinely asserted, ~17 are inferred from a single grep, ~19 are
-screenshot-checked without assertions on browser state, and the rest are
-untested. The former "100% PASS" badge has been removed; see
+Honest test status: of 50 recorded acceptance keys, 6 are genuinely
+asserted, 7 are inferred from source text, 12 are screenshot-checked
+without assertions on browser state, and 25 are untested (per-key audit:
+[`firefox-neovim/tests/ACCEPTANCE_AUDIT.md`](firefox-neovim/tests/ACCEPTANCE_AUDIT.md)).
+The former "100% PASS" badge has been removed; see
 [`STATUS.md`](STATUS.md) and audit §2.4/§4.2.
 
 Build artifacts are not committed (`**/dist/`, zips and tarballs are
