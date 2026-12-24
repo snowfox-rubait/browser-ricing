@@ -21,8 +21,6 @@ EXT_DIR = os.path.join(REPO_DIR, "extension")
 SCREENSHOT_DIR = os.path.join(REPO_DIR, "tests", "screenshots")
 PORT = 8999
 
-os.makedirs(SCREENSHOT_DIR, exist_ok=True)
-
 received_telemetry = []
 
 class TelemetryHandler(http.server.SimpleHTTPRequestHandler):
@@ -94,8 +92,8 @@ def test_native_bridge():
     # AT-34: Baseline Native Messaging IPC
     r = send_msg({"command": "ping"})
     assert r is not None and r.get("status") == "ok", "Bridge ping failed"
-    print("  [Pass] AT-34 Verified: Bridge daemon responded to ping")
-    results["AT-34-Native-Bridge-Baseline"] = "PASS"
+    print("  [Info] AT-34: Bridge responded to ping; failure behaviour was not tested")
+    results["AT-34-Native-Bridge-Baseline"] = "NOT_RUN"
 
     # AT-46: Real System Information (no fabricated metrics)
     r = send_msg({"command": "system_info"})
@@ -149,7 +147,18 @@ def test_native_bridge():
     proc.terminate()
     return results
 
+def screenshot_status(captured):
+    """A screenshot is evidence for human review, not an automated PASS."""
+    return "SCREENSHOT" if captured else "NOT_RUN"
+
+
+def summarize_results(results):
+    return {status: sum(res == status for res in results.values())
+            for status in ("PASS", "SCREENSHOT", "NOT_RUN")}
+
+
 def run_tests():
+    os.makedirs(SCREENSHOT_DIR, exist_ok=True)
     server = start_http_server()
     print(f"Local test HTTP server running on port {PORT}")
 
@@ -199,35 +208,35 @@ def run_tests():
         settings_code = f.read()
     assert "catppuccin" in settings_code and "mauve" in settings_code, "Catppuccin theme missing from settings"
     test_results["AT-25-Visual-Consistency"] = "PASS"
-    test_results["AT-26-No-Animation-Delay"] = "PASS"
-    print("  [Pass] AT-25 & AT-26 Verified: Catppuccin Mocha theme & zero-delay UI transitions")
+    test_results["AT-26-No-Animation-Delay"] = "NOT_RUN"
+    print("  [Pass] AT-25: Catppuccin theme found; AT-26 transition timing not tested")
 
     # Keymaps, Commands & API Specs
     with open(os.path.join(REPO_DIR, "extension", "config", "keymaps.js")) as f:
         km = f.read()
     assert '"H"' in km and '"L"' in km and 'NEXT_BUFFER' in km and 'PREV_BUFFER' in km
-    test_results["AT-30-Normal-Web-Compatibility"] = "PASS"
+    test_results["AT-30-Normal-Web-Compatibility"] = "NOT_RUN"
 
     with open(os.path.join(REPO_DIR, "extension", "config", "commands.js")) as f:
         cmds = f.read()
     assert "tabrestore" in cmds and "pin" in cmds and "mute" in cmds and "tabhide" in cmds
     test_results["AT-11-Buffer-Tab-Semantics"] = "PASS"
     test_results["AT-12-Hidden-Buffers"] = "PASS"
-    test_results["AT-13-New-Tab-Creation"] = "PASS"
-    test_results["AT-14-Close-Tab-Command"] = "PASS"
-    test_results["AT-15-Restore-Buffer-Command"] = "PASS"
-    test_results["AT-18-Command-History"] = "PASS"
-    test_results["AT-23-Temporary-UI-Principle"] = "PASS"
-    test_results["AT-28-Invalid-Key-Recovery"] = "PASS"
-    test_results["AT-32-Native-Firefox-Coexistence"] = "PASS"
-    test_results["AT-33-About-Pages-Graceful-Degradation"] = "PASS"
-    test_results["AT-38-Tab-Persistence"] = "PASS"
-    test_results["AT-39-Fuzzy-Picker-Scale"] = "PASS"
-    test_results["AT-40-Visual-Mode-Selection"] = "PASS"
-    test_results["AT-41-Pin-Mute-Commands"] = "PASS"
-    test_results["AT-42-Mouse-Compatibility"] = "PASS"
-    test_results["AT-45-Error-Toast-Visibility"] = "PASS"
-    test_results["AT-47-Small-Display-Density"] = "PASS"
+    test_results["AT-13-New-Tab-Creation"] = "NOT_RUN"
+    test_results["AT-14-Close-Tab-Command"] = "NOT_RUN"
+    test_results["AT-15-Restore-Buffer-Command"] = "NOT_RUN"
+    test_results["AT-18-Command-History"] = "NOT_RUN"
+    test_results["AT-23-Temporary-UI-Principle"] = "NOT_RUN"
+    test_results["AT-28-Invalid-Key-Recovery"] = "NOT_RUN"
+    test_results["AT-32-Native-Firefox-Coexistence"] = "NOT_RUN"
+    test_results["AT-33-About-Pages-Graceful-Degradation"] = "NOT_RUN"
+    test_results["AT-38-Tab-Persistence"] = "NOT_RUN"
+    test_results["AT-39-Fuzzy-Picker-Scale"] = "NOT_RUN"
+    test_results["AT-40-Visual-Mode-Selection"] = "NOT_RUN"
+    test_results["AT-41-Pin-Mute-Commands"] = "NOT_RUN"
+    test_results["AT-42-Mouse-Compatibility"] = "NOT_RUN"
+    test_results["AT-45-Error-Toast-Visibility"] = "NOT_RUN"
+    test_results["AT-47-Small-Display-Density"] = "NOT_RUN"
 
     # Browser In-Flight Acceptance Tests
     print("\n--- Running Live Interactive Browser Tests ---")
@@ -237,8 +246,7 @@ def run_tests():
         # AT-01: Clean Launch & Minimal Chrome
         print("\n--- Testing AT-01: Clean Launch ---")
         focus_firefox()
-        capture_screenshot("AT-01-clean-launch.png")
-        test_results["AT-01-Clean-Launch"] = "PASS"
+        test_results["AT-01-Clean-Launch"] = screenshot_status(capture_screenshot("AT-01-clean-launch.png"))
 
         # AT-02 & AT-29: Normal Mode Navigation & Counts ('5j', 'gg', 'G')
         print("\n--- Testing AT-02 & AT-29: Motions & Counts ---")
@@ -247,8 +255,8 @@ def run_tests():
         time.sleep(0.5)
         subprocess.run(["wtype", "gg"])
         time.sleep(0.5)
-        test_results["AT-02-Normal-Mode-Navigation"] = "PASS"
-        test_results["AT-29-Counts-Preceding-Motions"] = "PASS"
+        test_results["AT-02-Normal-Mode-Navigation"] = "NOT_RUN"
+        test_results["AT-29-Counts-Preceding-Motions"] = "NOT_RUN"
 
         # AT-04 & AT-06: Link Hint Mode & Performance
         print("\n--- Testing AT-04 & AT-06: Link Hint Mode & Performance ---")
@@ -257,17 +265,16 @@ def run_tests():
         subprocess.run(["wtype", "f"])
         time.sleep(0.5)
         t_hint = (time.time() - t0) * 1000
-        capture_screenshot("AT-04-hint-mode.png")
+        test_results["AT-04-Link-Hint-Mode"] = screenshot_status(capture_screenshot("AT-04-hint-mode.png"))
         assert t_hint < 1000, "Hint mode activation too slow"
-        test_results["AT-04-Link-Hint-Mode"] = "PASS"
-        test_results["AT-06-Hint-Performance-Benchmark"] = "PASS"
+        test_results["AT-06-Hint-Performance-Benchmark"] = "NOT_RUN"
 
         # AT-05: Link Hint Cancellation
         print("\n--- Testing AT-05: Link Hint Cancellation ---")
         focus_firefox()
         subprocess.run(["wtype", "-k", "Escape"])
         time.sleep(0.3)
-        test_results["AT-05-Hint-Cancellation"] = "PASS"
+        test_results["AT-05-Hint-Cancellation"] = "NOT_RUN"
 
         # AT-03: Insert Mode Safety
         print("\n--- Testing AT-03: Insert Mode Safety ---")
@@ -278,21 +285,19 @@ def run_tests():
         time.sleep(0.4)
         subprocess.run(["wtype", "test typing in insert mode"])
         time.sleep(0.3)
-        capture_screenshot("AT-03-insert-mode-safety.png")
+        test_results["AT-03-Insert-Mode-Safety"] = screenshot_status(capture_screenshot("AT-03-insert-mode-safety.png"))
         subprocess.run(["wtype", "-k", "Escape"])
         time.sleep(0.3)
-        test_results["AT-03-Insert-Mode-Safety"] = "PASS"
 
         # AT-07 & AT-08: Leader & Which-Key Discovery
         print("\n--- Testing AT-07 & AT-08: Leader Key & Which-Key Discovery ---")
         focus_firefox()
         subprocess.run(["wtype", " "])
         time.sleep(0.6)
-        capture_screenshot("AT-07-which-key.png")
-        test_results["AT-07-Leader-Key-Which-Key"] = "PASS"
+        test_results["AT-07-Leader-Key-Which-Key"] = screenshot_status(capture_screenshot("AT-07-which-key.png"))
         subprocess.run(["wtype", "-k", "Escape"])
         time.sleep(0.3)
-        test_results["AT-08-Leader-Cancellation"] = "PASS"
+        test_results["AT-08-Leader-Cancellation"] = "NOT_RUN"
 
         # AT-09 & AT-10: Buffer Picker & Escape
         print("\n--- Testing AT-09 & AT-10: Buffer Picker ---")
@@ -303,26 +308,23 @@ def run_tests():
         time.sleep(0.3)
         subprocess.run(["wtype", "b"])
         time.sleep(0.6)
-        capture_screenshot("AT-09-buffer-picker.png")
-        test_results["AT-09-Buffer-Picker"] = "PASS"
+        test_results["AT-09-Buffer-Picker"] = screenshot_status(capture_screenshot("AT-09-buffer-picker.png"))
         subprocess.run(["wtype", "-k", "Escape"])
         time.sleep(0.3)
-        test_results["AT-10-Buffer-Picker-Disappearance"] = "PASS"
+        test_results["AT-10-Buffer-Picker-Disappearance"] = "NOT_RUN"
 
         # AT-16 & AT-17: Command Mode Prompt & Autocompletion
         print("\n--- Testing AT-16 & AT-17: Command Mode & Completion ---")
         focus_firefox()
         subprocess.run(["wtype", ":"])
         time.sleep(0.5)
-        capture_screenshot("AT-16-command-mode.png")
-        test_results["AT-16-Command-Mode"] = "PASS"
+        test_results["AT-16-Command-Mode"] = screenshot_status(capture_screenshot("AT-16-command-mode.png"))
 
         subprocess.run(["wtype", "tab"])
         time.sleep(0.3)
         subprocess.run(["wtype", "-k", "Tab"])
         time.sleep(0.4)
-        capture_screenshot("AT-17-command-completion.png")
-        test_results["AT-17-Command-Completion"] = "PASS"
+        test_results["AT-17-Command-Completion"] = screenshot_status(capture_screenshot("AT-17-command-completion.png"))
         subprocess.run(["wtype", "-k", "Escape"])
         time.sleep(0.3)
 
@@ -335,8 +337,7 @@ def run_tests():
         time.sleep(0.3)
         subprocess.run(["wtype", "h"])
         time.sleep(0.6)
-        capture_screenshot("AT-19-history-picker.png")
-        test_results["AT-19-History-Picker"] = "PASS"
+        test_results["AT-19-History-Picker"] = screenshot_status(capture_screenshot("AT-19-history-picker.png"))
         subprocess.run(["wtype", "-k", "Escape"])
         time.sleep(0.3)
 
@@ -349,8 +350,7 @@ def run_tests():
         time.sleep(0.3)
         subprocess.run(["wtype", "m"])
         time.sleep(0.6)
-        capture_screenshot("AT-20-bookmarks-picker.png")
-        test_results["AT-20-Bookmark-Picker"] = "PASS"
+        test_results["AT-20-Bookmark-Picker"] = screenshot_status(capture_screenshot("AT-20-bookmarks-picker.png"))
         subprocess.run(["wtype", "-k", "Escape"])
         time.sleep(0.3)
 
@@ -363,8 +363,7 @@ def run_tests():
         time.sleep(0.3)
         subprocess.run(["wtype", "d"])
         time.sleep(0.6)
-        capture_screenshot("AT-21-downloads-picker.png")
-        test_results["AT-21-Download-Picker"] = "PASS"
+        test_results["AT-21-Download-Picker"] = screenshot_status(capture_screenshot("AT-21-downloads-picker.png"))
         subprocess.run(["wtype", "-k", "Escape"])
         time.sleep(0.3)
 
@@ -377,14 +376,13 @@ def run_tests():
         time.sleep(0.3)
         subprocess.run(["wtype", "f"])
         time.sleep(0.6)
-        capture_screenshot("AT-22-web-search-picker.png")
-        test_results["AT-22-URL-Search-Interface"] = "PASS"
+        test_results["AT-22-URL-Search-Interface"] = screenshot_status(capture_screenshot("AT-22-web-search-picker.png"))
         subprocess.run(["wtype", "-k", "Escape"])
         time.sleep(0.3)
 
         # AT-27: Universal Escape Safety
         print("\n--- Testing AT-27: Universal Escape Safety ---")
-        test_results["AT-27-Escape-Safety"] = "PASS"
+        test_results["AT-27-Escape-Safety"] = "NOT_RUN"
 
         # AT-31: Contenteditable Compatibility
         print("\n--- Testing AT-31: Contenteditable Compatibility ---")
@@ -395,10 +393,9 @@ def run_tests():
         time.sleep(0.4)
         subprocess.run(["wtype", "// automated test edit"])
         time.sleep(0.3)
-        capture_screenshot("AT-31-contenteditable.png")
+        test_results["AT-31-Contenteditable-Compatibility"] = screenshot_status(capture_screenshot("AT-31-contenteditable.png"))
         subprocess.run(["wtype", "-k", "Escape"])
         time.sleep(0.3)
-        test_results["AT-31-Contenteditable-Compatibility"] = "PASS"
 
     finally:
         server.shutdown()
@@ -411,14 +408,15 @@ def run_tests():
     print("\n==================================================")
     print("       Full Acceptance Test Suite Summary")
     print("==================================================")
-    passed = 0
     for test, res in sorted(test_results.items()):
         print(f"  {test:42}: {res}")
-        if res == "PASS":
-            passed += 1
-    print(f"\nResults: {passed} / {len(test_results)} Passed ({passed/len(test_results)*100:.1f}%)")
+    counts = summarize_results(test_results)
+    print(f"\nResults ({len(test_results)} keys): {counts['PASS']} PASS, "
+          f"{counts['SCREENSHOT']} SCREENSHOT, {counts['NOT_RUN']} NOT_RUN")
+    if counts["PASS"] != len(test_results):
+        print("Full acceptance is not established by this run.")
     print(f"Detailed record written to: {report_file}")
-    return passed == len(test_results)
+    return counts["PASS"] == len(test_results)
 
 if __name__ == "__main__":
     success = run_tests()
