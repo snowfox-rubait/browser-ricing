@@ -6,8 +6,12 @@ Audited 2026-12-21 against `tests/test_acceptance.py` and
 `test_acceptance.py` lines as of this change (after its docstring edit,
 which adds two lines).
 
-`acceptance_results.json` has 50 keys, all `"PASS"`. That file is what the
-runner wrote; it is not evidence on its own. This audit says, for each key,
+`acceptance_results.json` has 50 keys, all `"PASS"`. That historical file is what the
+runner wrote; it is not evidence on its own. New runs record untested keys
+as NOT_RUN and captured screenshots as SCREENSHOT (missing captures as
+NOT_RUN), so a complete run with all captures records 13 PASS, 12 SCREENSHOT
+and 25 NOT_RUN; full acceptance is not yet established. The historical
+file has not been regenerated. This audit says, for each key,
 what the runner actually checks.
 
 ## Categories
