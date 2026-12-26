@@ -281,11 +281,15 @@ async function checkAndRedirectToNewTab(tabId, url) {
     }
 }
 
-browser.tabs.onCreated.addListener(async (tab) => {
-    checkAndRedirectToNewTab(tab.id, tab.url);
-});
-
+// Redirect only once loading completes on an internal URL. onUpdated also
+// fires with {status: "loading"} and no changeInfo.url while tab.url is
+// still about:blank/about:newtab, so redirecting then hijacks and cancels
+// a navigation away from a blank tab. There is deliberately no onCreated
+// redirect: tab.url is about:blank even for tabs created with a pending
+// URL, so it would hijack those too. New tabs are covered by the
+// load-complete redirect below plus the startup scan.
 browser.tabs.onUpdated.addListener(async (tabId, changeInfo, tab) => {
+    if (changeInfo.status !== "complete") return;
     const currentUrl = changeInfo.url || tab.url;
     checkAndRedirectToNewTab(tabId, currentUrl);
 });
