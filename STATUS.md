@@ -44,7 +44,8 @@ criterion than the spec's; the audit lists each.
 3. `firefox-neovim/extension/` v1.0.1 canonical; prototype sidebar dead.
 4. `firefox-audit/` frozen as history.
 5. Screenshots kept on rubait's PC, gitignored, purged from history.
-   (Extension icons are product assets and remain tracked.)
+   (Extension icons are product assets and remain tracked. Demo exception
+   2026-12-26: dummy-profile shots in `docs/assets/`, issue #9.)
 6. Build artifacts gitignored (`**/dist/`, zips, tarballs);
    GitHub Releases only if ever shipped.
 7. Honest test status above; badge removed.

@@ -11,6 +11,9 @@ test-profile/
 
 # Screenshots and research dumps: kept on rubait's PC, not in git (audit §6, 2026-12-13)
 *.png
+# Exception: dummy-profile demo shots for the README (issue #9), regenerated
+# by firefox-neovim/tests/capture_demo.py. Personal captures stay ignored.
+!docs/assets/*.png
 firefox-audit/research/schemas/
 firefox-audit/research/browser.xhtml
 firefox-audit/research/firefox_default_prefs.json

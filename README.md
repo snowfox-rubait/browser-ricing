@@ -24,6 +24,22 @@ environment it led to.
   [`firefox-neovim/README.md`](firefox-neovim/README.md), full manual in
   [`firefox-neovim/docs/USER_GUIDE.md`](firefox-neovim/docs/USER_GUIDE.md).
 
+## Demo
+
+Captured headlessly with a throwaway dummy profile and public dummy tabs
+only — no personal tabs or history. Regenerate with
+`python3 -u firefox-neovim/tests/capture_demo.py`.
+
+![Firefox Neovim new-tab workspace: LazyVim-style start screen with search box, shortcut grid (Space which-key, f link hints, Space f b buffer picker, Space f h history, colon command prompt, Esc reset), catppuccin (dark) theme badge and NORMAL mode indicator](docs/assets/newtab.png)
+
+![Which-key leader menu opened with Space over neovim.io, listing the +Find, +Buffer, +Theme, +Search, +Window and +Quit namespaces, with a LEADER mode badge](docs/assets/which-key.png)
+
+![Buffer picker opened with Space f b, fuzzy-listing the four open dummy tabs: Neovim, Arch Linux, Hyprland ArchWiki and Example Domain](docs/assets/buffer-picker.png)
+
+![Link-hint mode opened with f over the ArchWiki Hyprland page, letter labels overlaid on every visible link, with a HINT mode badge](docs/assets/link-hints.png)
+
+![Command prompt opened with colon at the bottom of the ArchWiki Hyprland page, tabnew typed with its completion shown above](docs/assets/command-prompt.png)
+
 ## Install
 
 ```bash
@@ -52,8 +68,9 @@ The former "100% PASS" badge has been removed; see
 
 Build artifacts are not committed (`**/dist/`, zips and tarballs are
 gitignored); publish via GitHub Releases if this is ever shipped.
-Screenshots and the vendored Firefox research schemas likewise live on
-rubait's PC, not in git.
+Personal screenshots and the vendored Firefox research schemas likewise
+live on rubait's PC, not in git. Sole exception: the dummy-profile demo
+shots in `docs/assets/` above (issue #9).
 
 MV2→MV3 migration is scheduled before Firefox deprecates MV2 (issue #3);
 the extension is still MV2 today.
