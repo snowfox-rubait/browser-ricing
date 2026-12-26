@@ -28,11 +28,12 @@ Full install: `bash firefox-neovim/install/setup.sh`, then launch the
 
 ## Checks
 
-CI runs the Node.js unit tests, validates the extension manifest JSON,
-and checks JavaScript syntax. Before a PR, run:
+CI runs the Node.js and Python unit tests, validates the extension manifest
+JSON, and checks JavaScript syntax. Before a PR, run:
 
 ```bash
 npm test
+python3 -m unittest discover -s firefox-neovim/tests -p 'test_*.py' -v
 python3 -m json.tool firefox-neovim/extension/manifest.json > /dev/null
 find firefox-neovim/extension -name '*.js' -exec node --check {} \;
 ```

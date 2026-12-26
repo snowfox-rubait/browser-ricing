@@ -43,6 +43,9 @@ class BridgeAllowlistTests(unittest.TestCase):
                 )
                 self.assertEqual(res, {"status": "ok", "output": "ok"})
             self.assertEqual(run_mock.call_count, len(bridge.ALLOWED_DISPATCHES))
+            run_mock.assert_any_call(
+                ["hyprctl", "dispatch", "workspace", "2"], timeout=3
+            )
 
     def test_set_theme_rejects_empty_and_shell_metacharacters(self):
         with mock.patch.object(bridge.subprocess, "check_output") as run_mock:
