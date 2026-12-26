@@ -13,6 +13,8 @@ jobs:
           node-version: 20
       - name: Run unit tests
         run: npm test
+      - name: Run Python native bridge tests
+        run: python3 -m unittest discover -s firefox-neovim/tests -p 'test_*.py' -v
       - name: Validate extension manifest JSON
         run: python3 -m json.tool firefox-neovim/extension/manifest.json > /dev/null
       - name: JavaScript syntax check
