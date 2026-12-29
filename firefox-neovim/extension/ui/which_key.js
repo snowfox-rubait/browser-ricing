@@ -25,8 +25,8 @@ window.NeovimWhichKey = {
             <style>
                 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'JetBrains Mono', 'Fira Code', monospace; }
                 .panel {
-                    min-width: 520px;
-                    max-width: 85vw;
+                    min-width: min(760px, 92vw);
+                    max-width: 92vw;
                     background-color: ${c.mantle};
                     border: 1px solid ${c.surface1};
                     border-radius: 6px;
@@ -50,7 +50,7 @@ window.NeovimWhichKey = {
                 }
                 .grid {
                     display: grid;
-                    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
                     gap: 6px 16px;
                 }
                 .key-row {
