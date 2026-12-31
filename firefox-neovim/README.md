@@ -7,8 +7,8 @@
 
 ---
 
-> Canonical shipping extension: `extension/` v1.0.1 (MV2 today; MV3
-> migration scheduled). Test status: of 50 acceptance keys, 6 asserted,
+> Canonical shipping extension: `extension/` v1.0.1 (MV3 part 1 done;
+> event-page lifecycle in #20). Test status: of 50 acceptance keys, 6 asserted,
 > 7 inferred from source text, 12 screenshot-checked without state
 > assertions, 25 untested — see
 > [`tests/ACCEPTANCE_AUDIT.md`](tests/ACCEPTANCE_AUDIT.md) and

@@ -1,6 +1,6 @@
 # Status — browser-ricing
 
-Last updated: 2026-12-21 (per-key acceptance audit, #7).
+Last updated: 2026-12-31 (MV3 part 1, #19; acceptance audit #7).
 Previous: 2026-12-13 (audit §6 resolutions, rubait's decisions).
 
 ## Current state
@@ -49,8 +49,11 @@ criterion than the spec's; the audit lists each.
 6. Build artifacts gitignored (`**/dist/`, zips, tarballs);
    GitHub Releases only if ever shipped.
 7. Honest test status above; badge removed.
-8. MV2→MV3 migration scheduled before Firefox deprecates MV2
-   (GitHub issue); extension is MV2 today. The old "zero-latency"
+8. MV2→MV3 migration: part 1 (#19) migrated the manifest to MV3
+   (moved `<all_urls>` to `host_permissions`, added `scripting`, switched
+   history back/forward to `browser.scripting.executeScript`, added
+   `web-ext lint` to CI). Event-page lifecycle changes and real-Firefox
+   dummy-profile verification remain in #20. The old "zero-latency"
    MV2 justification was never evidenced.
 9. `PROJECT_OVERVIEW.md` frozen in `archive/` as a dated snapshot;
    this file is the fresh status doc.

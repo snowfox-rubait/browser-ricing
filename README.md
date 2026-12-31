@@ -6,8 +6,8 @@ fuzzy pickers for buffers/history/bookmarks/downloads, link hints,
 zero-chrome `userChrome.css`, and a native-messaging bridge to Hyprland.
 Built for LazyVim muscle memory; keyboard-first, mouse optional.
 
-> Status, honestly: extension v1.0.1, **Manifest V2 today** (MV3 migration
-> tracked in issue #3), acceptance coverage is partial (6 of 50 keys
+> Status, honestly: extension v1.0.1, **Manifest V3 (part 1 done; part 2
+> tracked in #20)**, acceptance coverage is partial (6 of 50 keys
 > genuinely asserted — see [`STATUS.md`](STATUS.md)). Personal project,
 > MIT licensed, contributions welcome.
 
@@ -72,8 +72,8 @@ Personal screenshots and the vendored Firefox research schemas likewise
 live on rubait's PC, not in git. Sole exception: the dummy-profile demo
 shots in `docs/assets/` above (issue #9).
 
-MV2→MV3 migration is scheduled before Firefox deprecates MV2 (issue #3);
-the extension is still MV2 today.
+MV2→MV3 migration: part 1 (manifest, host permissions, scripting API,
+linter in CI) is in; event-page lifecycle is tracked in #20.
 
 ## Contributing
 

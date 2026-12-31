@@ -62,7 +62,10 @@ window.NeovimCommandDispatcher = {
                 case "ba":
                 case "back":
                     if (senderTab && senderTab.id) {
-                        await browser.tabs.executeScript(senderTab.id, { code: "window.history.back();" });
+                        await browser.scripting.executeScript({
+                            target: { tabId: senderTab.id },
+                            func: function () { window.history.back(); }
+                        });
                     }
                     return { success: true };
 
@@ -70,7 +73,10 @@ window.NeovimCommandDispatcher = {
                 case "fwd":
                 case "forward":
                     if (senderTab && senderTab.id) {
-                        await browser.tabs.executeScript(senderTab.id, { code: "window.history.forward();" });
+                        await browser.scripting.executeScript({
+                            target: { tabId: senderTab.id },
+                            func: function () { window.history.forward(); }
+                        });
                     }
                     return { success: true };
 
